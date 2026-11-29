@@ -1,20 +1,21 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-11-28 (UTC), eseguita alle 01:20
+Data scan: 2026-11-29 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 27/11 `main` ha un solo cambiamento nuovo: la PR #138 (`3bcceec`, unita con `429dd28`), che modifica solo dati di
-catalogo in `web/lib/vehicleData.ts` (+8/-3: Abarth "600e" aggiunto alla lista modelli, KTM "Duke 890 R" aggiunto a modelli e
-motorizzazioni, Maserati Grecale "Folgore Elettrica 557cv" e MC20 "GT2 Stradale 3.0 V6 Turbo 640cv").
-Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 227c1bf origin/main`), quindi le route di
+Dallo scan del 28/11 `main` ha un solo cambiamento nuovo: la PR #139 (`443e430`, unita con `6a01579`), che modifica solo dati di
+catalogo in `web/lib/vehicleData.ts` (+11/-1: Ducati "Panigale V2" divisa in 955cc fino al 2024 e 890cc dal 2025, Honda
+"CB1000GT" aggiunta a modelli e motorizzazioni, motorizzazioni per Honda "CB1000 Hornet" e Kawasaki "ZX-4RR").
+Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 429dd28 origin/main`), quindi le route di
 `web/app/api/agent/*` e i rilievi gia' noti restano quelli verificati negli scan precedenti; la revisione di oggi si e' concentrata
-sulle righe cambiate, verificate di persona insieme al codice che le usa (`getModels` in `web/lib/vehicleData.ts:296-301`, che
-deduplica con un `Set`; `getEngineVariants` in `web/lib/vehicleData.ts:3374-3388`, che scarta solo le etichette uguali).
-Abarth "600e" era gia' in `web/lib/catalogueSweep.ts:13` e ha gia' motorizzazioni (`web/lib/vehicleData.ts:717-721`): nessun doppione.
+sulle righe cambiate, verificate di persona insieme al codice che le usa (`getModels` in `web/lib/vehicleData.ts:295-300`, che
+deduplica con un `Set`; `getEngineVariants` in `web/lib/vehicleData.ts:3385-3399`, che scarta solo le etichette uguali).
+"CB1000 Hornet" e "ZX-4RR" erano gia' tra i modelli (`web/lib/catalogueSweep.ts:256` e `:260`); "Panigale V2" e "ZX-4RR" non hanno
+voci in `web/lib/engineExtensions.ts`: nessun doppione per loro.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Due rilievi nuovi (M39 e M40, minori, dati di catalogo). I rilievi M1-M38 restano aperti come descritti.
+Un rilievo nuovo (M41, minore, dati di catalogo). I rilievi M1-M40 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -348,6 +349,14 @@ File: `web/lib/vehicleData.ts:3243` ("889cc 121cv", `yearFrom: 2023`, `yearTo: n
 In pratica: la Duke 890 R e' in vendita dal model year 2020 ed e' stata sostituita dalla 990 Duke (gia' a catalogo dal 2024,
 riga 3246); con questi anni una 890 R del 2020-2022 non trova la propria motorizzazione e una del 2025 la trova ancora.
 Proposta: verificare e portare l'intervallo a `yearFrom: 2020`, `yearTo: 2023`. E' un dato da confermare (come M2).
+Non assegnato: l'arretrato blocca i nuovi task.
+
+### M41 — Catalogo: Honda CB1000 Hornet con tre motorizzazioni, una doppia, dopo la PR #139 (nuovo)
+File: `web/lib/vehicleData.ts:3214-3217` ("999cc 152cv" e "SP 999cc 157cv") e `web/lib/engineExtensions.ts:871`
+("1000cc 157cv", dal 2024).
+In pratica: `getEngineVariants` unisce le due liste e scarta solo le etichette identiche, quindi il menu mostra tre voci; "1000cc 157cv"
+e "SP 999cc 157cv" sono la stessa versione con etichette diverse, e la SP risulta disponibile dal 2024 invece che dal 2025.
+Proposta: togliere la voce "CB1000 Hornet" da `engineExtensions.ts`, lasciando le due di `vehicleData.ts`.
 Non assegnato: l'arretrato blocca i nuovi task.
 
 ## Rilievi esaminati e non trasformati in task
