@@ -398,6 +398,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     },
     McLaren: {
       "720S": [{ label: "4.0 V8 Turbo 720cv", yearFrom: 2017, yearTo: null }],
+      Artura: [
+        { label: "3.0 V6 Turbo Ibrida 680cv", yearFrom: 2022, yearTo: 2024 },
+        { label: "3.0 V6 Turbo Ibrida 700cv", yearFrom: 2025, yearTo: null },
+      ],
     },
     Microcar: {
       "Dué": [{ label: "Diesel 500cc 5cv", yearFrom: 2010, yearTo: null }],
@@ -1820,6 +1824,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Diablo: [{ label: "5.7 V12 492cv", yearFrom: 1990, yearTo: 2001 }],
       Gallardo: [{ label: "5.0 V10 500cv", yearFrom: 2003, yearTo: 2013 }],
       "Murciélago": [{ label: "6.2 V12 580cv", yearFrom: 2001, yearTo: 2010 }],
+      Revuelto: [{ label: "6.5 V12 Ibrida 1015cv", yearFrom: 2024, yearTo: null }],
+      Temerario: [{ label: "4.0 V8 Biturbo Ibrida 920cv", yearFrom: 2025, yearTo: null }],
     },
     Lancia: {
       Ypsilon: [
@@ -3241,6 +3247,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "Versys 650": [{ label: "649cc 68cv", yearFrom: 2015, yearTo: null }],
       "Versys 1000": [{ label: "1043cc 120cv", yearFrom: 2019, yearTo: null }],
       "Vulcan S": [{ label: "649cc 61cv", yearFrom: 2015, yearTo: null }],
+      H2: [
+        { label: "998cc Turbo 200cv", yearFrom: 2015, yearTo: 2026 },
+        { label: "998cc Turbo 209cv", yearFrom: 2027, yearTo: null },
+      ],
     },
     Kove: {
       "450R": [{ label: "443cc 65cv", yearFrom: 2027, yearTo: null }],
