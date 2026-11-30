@@ -1,21 +1,20 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-11-29 (UTC), eseguita alle 01:20
+Data scan: 2026-11-30 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 28/11 `main` ha un solo cambiamento nuovo: la PR #139 (`443e430`, unita con `6a01579`), che modifica solo dati di
-catalogo in `web/lib/vehicleData.ts` (+11/-1: Ducati "Panigale V2" divisa in 955cc fino al 2024 e 890cc dal 2025, Honda
-"CB1000GT" aggiunta a modelli e motorizzazioni, motorizzazioni per Honda "CB1000 Hornet" e Kawasaki "ZX-4RR").
-Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 429dd28 origin/main`), quindi le route di
-`web/app/api/agent/*` e i rilievi gia' noti restano quelli verificati negli scan precedenti; la revisione di oggi si e' concentrata
-sulle righe cambiate, verificate di persona insieme al codice che le usa (`getModels` in `web/lib/vehicleData.ts:295-300`, che
-deduplica con un `Set`; `getEngineVariants` in `web/lib/vehicleData.ts:3385-3399`, che scarta solo le etichette uguali).
-"CB1000 Hornet" e "ZX-4RR" erano gia' tra i modelli (`web/lib/catalogueSweep.ts:256` e `:260`); "Panigale V2" e "ZX-4RR" non hanno
-voci in `web/lib/engineExtensions.ts`: nessun doppione per loro.
+Dallo scan del 29/11 `main` ha un solo cambiamento nuovo: la PR #140 (`5e7a5c1`, unita con `55686e7`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+10: motorizzazioni per McLaren "Artura", Lamborghini "Revuelto" e "Temerario", Kawasaki "H2").
+Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 6a01579 origin/main`), quindi le route di
+`web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta
+la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme al
+codice che le usa (`getModels` in `web/lib/vehicleData.ts:295-300`; `getEngineVariants` in `web/lib/vehicleData.ts:3389-3403`).
+I quattro modelli erano gia' a catalogo (`web/lib/vehicleData.ts:179`, `:189`, `:260`) e nessuno ha voci in
+`web/lib/engineExtensions.ts` (per Kawasaki esiste solo "Z H2", modello diverso): nessun doppione.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un rilievo nuovo (M41, minore, dati di catalogo). I rilievi M1-M40 restano aperti come descritti.
+Un rilievo nuovo (M42, minore, dati di catalogo). I rilievi M1-M41 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -359,6 +358,14 @@ e "SP 999cc 157cv" sono la stessa versione con etichette diverse, e la SP risult
 Proposta: togliere la voce "CB1000 Hornet" da `engineExtensions.ts`, lasciando le due di `vehicleData.ts`.
 Non assegnato: l'arretrato blocca i nuovi task.
 
+### M42 — Catalogo: Kawasaki H2 "998cc Turbo 209cv" inizia nel 2027, oltre l'anno corrente (nuovo)
+File: `web/lib/vehicleData.ts:3250-3253` ("998cc Turbo 200cv" 2015-2026 e "998cc Turbo 209cv" dal 2027, `yearTo: null`); codice che
+le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M36 e M37, con `yearTo: null` l'ultimo anno e' `CURRENT_YEAR` (2026), quindi scegliendo la 209cv il menu degli anni
+propone solo il 2026, anno in cui quella versione non esiste. La 200cv (2015-2026) resta corretta.
+Proposta: togliere per ora la voce 2027 o reinserirla quando il 2027 sara' selezionabile.
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39/U40.
+
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
   catalogo recenti (#99-#104) modificano direttamente `ENGINE_DATA`. Nessun effetto per l'utente; spostare i dati sarebbe
@@ -427,6 +434,7 @@ Non assegnato: l'arretrato blocca i nuovi task.
 - U38 — Mercedes-AMG GT, Porsche Cayenne e Jaecoo 9: confermare l'anno di fine della prima generazione AMG GT, la potenza della GT 43 e le motorizzazioni della Jaecoo 9 (M35).
 - U39 — Aprilia RSV4 Obscure, Ducati Panigale V4 2027, Harley-Davidson Sprint 440, Moto Guzzi The Trip 500: decidere se tenere in catalogo versioni con inizio 2027; confermare le potenze della Hyundai Ioniq 3 (M36).
 - U40 — Kove 450R e Triumph Tiger 1200 158cv: stessa decisione di U39 sulle versioni con inizio 2027 (M37).
+- U41 — Kawasaki H2 209cv: stessa decisione di U39 sulle versioni con inizio 2027 (M42).
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
