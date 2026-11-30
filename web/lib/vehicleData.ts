@@ -138,7 +138,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Abarth: ["124 Rally", "500e", "A112 Abarth", "Grande Punto Abarth", "Punto Abarth"],
     Alpine: ["A106", "A108", "A310", "A610", "GTA"],
     "Alfa Romeo": ["6", "8C Competizione", "33 Stradale", "90", "1900", "2600", "Alfasud", "Alfetta", "Arna", "Montreal", "RZ", "Sprint", "SZ"],
-    "Aston Martin": ["DB4", "DB5", "DB6", "DB7", "DB9", "DB12", "DBR1", "Lagonda", "One-77", "Valhalla", "Valkyrie", "Vantage", "Virage"],
+    "Aston Martin": ["DB4", "DB5", "DB6", "DB7", "DB9", "DB12", "DBR1", "Lagonda", "One-77", "Valhalla", "Valkyrie", "Vanquish", "Vantage", "Virage"],
     Audi: ["50", "100", "200", "A2 e-tron", "A4 allroad", "A6 allroad", "A6 e-tron", "Coupé", "Q6 e-tron", "Quattro", "RS e-tron GT", "S1", "S3", "S4", "S5", "S6", "S6 e-tron", "S7", "S8", "SQ2", "SQ5", "SQ6 e-tron", "SQ7", "SQ8", "TT Roadster", "V8"],
     BAIC: ["Beijing X35", "Beijing X55", "BJ40", "BJ60"],
     Bentley: ["Arnage", "Azure", "Blower", "Brooklands", "Eight", "R-Type", "Turbo R"],
@@ -159,7 +159,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     "DS Automobiles": ["DS 3 Crossback", "DS 4 Crossback", "DS 7 Crossback", "DS N°8"],
     EBRO: ["S400", "S700", "S800"],
     EVO: ["3", "4", "5", "6", "7", "Cross 4", "Spazio"],
-    Ferrari: ["12Cilindri", "250 GTO", "288 GTO", "296 GTB", "296 GTS", "308", "328", "348", "400", "412", "550 Maranello", "575M Maranello", "599 GTB", "612 Scaglietti", "812 Superfast", "Daytona SP3", "Dino", "Enzo", "F40", "F50", "LaFerrari", "Luce", "Mondial", "Purosangue", "Testarossa"],
+    Ferrari: ["12Cilindri", "250 GTO", "288 GTO", "296 GTB", "296 GTS", "308", "328", "348", "400", "412", "550 Maranello", "575M Maranello", "599 GTB", "612 Scaglietti", "812 Superfast", "Daytona SP3", "Dino", "Enzo", "F40", "F50", "F80", "LaFerrari", "Luce", "Mondial", "Purosangue", "Testarossa"],
     Fiat: ["124", "130", "132", "500e", "600e", "850", "850 Spider", "Argenta", "Campagnola", "Dino", "Duna", "Freemont", "Fullback", "Grande Punto", "Mobi", "Palio", "Regata", "Scudo", "Talento", "Tempra", "Toro", "Viaggio", "X1/9"],
     Ford: ["Anglia", "Bronco", "Capri", "Edge", "F-150", "GT", "Granada", "Maverick", "Mustang Mach-E", "Probe", "Puma Gen-E", "RS200", "Taunus", "Tourneo Connect", "Tourneo Courier", "Tourneo Custom", "Transit Connect", "Transit Courier", "Transit Custom"],
     Genesis: ["G80", "G90", "GV60", "GV80"],
@@ -186,7 +186,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     "Lynk & Co": ["01", "02", "03", "06", "08"],
     Maserati: ["222", "3200 GT", "Biturbo", "Bora", "GranCabrio", "Indy", "Karif", "Khamsin", "MC12", "Merak", "Shamal", "Spyder"],
     Mazda: ["121", "323", "CX-80", "MPV", "MX-3", "MX-6", "RX-3", "RX-7", "Tribute", "Xedos 6", "Xedos 9"],
-    McLaren: ["12C", "540C", "570GT", "570S", "600LT", "650S", "675LT", "765LT", "Artura", "Elva", "F1", "GT", "P1", "Senna", "Speedtail"],
+    McLaren: ["12C", "540C", "570GT", "570S", "600LT", "650S", "675LT", "750S", "765LT", "Artura", "Elva", "F1", "GT", "P1", "Senna", "Speedtail"],
     "Mercedes-Benz": ["190 SL", "300 SL", "Citan", "Classe T", "CLE", "EQT", "G 63", "GLK", "ML", "R", "SL", "SLC", "SLK", "Unimog", "Vaneo", "X-Class"],
     Mahindra: ["Scorpio", "Thar"],
     MG: ["Cyberster", "Marvel R", "MG5", "MGS5 EV", "TF", "ZR", "ZS EV", "ZT"],
@@ -315,11 +315,15 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Miniauto: [{ label: "Diesel 400cc 6cv", yearFrom: 2010, yearTo: null }],
     },
     "Aston Martin": {
-      DBX: [{ label: "4.0 V8 Turbo 550cv", yearFrom: 2020, yearTo: null }],
+      DBX: [
+        { label: "4.0 V8 Turbo 550cv", yearFrom: 2020, yearTo: 2023 },
+        { label: "DBX707 4.0 V8 Turbo 707cv", yearFrom: 2022, yearTo: null },
+      ],
       V12: [{ label: "5.2 V12 Turbo 700cv", yearFrom: 2018, yearTo: null }],
       "V8 Vantage": [{ label: "4.0 V8 Turbo 510cv", yearFrom: 2018, yearTo: null }],
       DB11: [{ label: "5.2 V12 Turbo 610cv", yearFrom: 2016, yearTo: null }],
       "DBS Superleggera": [{ label: "5.2 V12 Turbo 725cv", yearFrom: 2018, yearTo: null }],
+      Vanquish: [{ label: "5.2 V12 Turbo 835cv", yearFrom: 2024, yearTo: null }],
       "Rapide S": [{ label: "6.0 V12 560cv", yearFrom: 2013, yearTo: 2019 }],
     },
     Bentley: {
@@ -398,6 +402,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     },
     McLaren: {
       "720S": [{ label: "4.0 V8 Turbo 720cv", yearFrom: 2017, yearTo: null }],
+      "750S": [{ label: "4.0 V8 Turbo 750cv", yearFrom: 2023, yearTo: null }],
       Artura: [
         { label: "3.0 V6 Turbo Ibrida 680cv", yearFrom: 2022, yearTo: 2024 },
         { label: "3.0 V6 Turbo Ibrida 700cv", yearFrom: 2025, yearTo: null },
@@ -490,6 +495,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Purosangue: [{ label: "6.5 V12 725cv", yearFrom: 2023, yearTo: null }],
       "12Cilindri": [{ label: "6.5 V12 830cv", yearFrom: 2024, yearTo: null }],
       Luce: [{ label: "Elettrica Quad Motor 122 kWh 1050cv", yearFrom: 2026, yearTo: null }],
+      F80: [{ label: "3.0 V6 Turbo Ibrida 1200cv", yearFrom: 2024, yearTo: null }],
     },
     Lada: {
       Niva: [{ label: "1.7 80cv", yearFrom: 1977, yearTo: null }],
@@ -646,6 +652,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       ],
       RX: [{ label: "450h Hybrid 313cv", yearFrom: 2022, yearTo: null }],
       IS: [{ label: "300h Hybrid 223cv", yearFrom: 2013, yearTo: null }],
+      "IS F": [{ label: "5.0 V8 423cv", yearFrom: 2008, yearTo: 2014 }],
       LC: [{ label: "500h Hybrid 359cv", yearFrom: 2017, yearTo: null }],
       LS: [{ label: "500h Hybrid 359cv", yearFrom: 2017, yearTo: null }],
       LBX: [
