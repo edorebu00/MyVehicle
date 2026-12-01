@@ -1,20 +1,22 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-11-30 (UTC), eseguita alle 01:20
+Data scan: 2026-12-01 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 29/11 `main` ha un solo cambiamento nuovo: la PR #140 (`5e7a5c1`, unita con `55686e7`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+10: motorizzazioni per McLaren "Artura", Lamborghini "Revuelto" e "Temerario", Kawasaki "H2").
-Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 6a01579 origin/main`), quindi le route di
-`web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta
-la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme al
-codice che le usa (`getModels` in `web/lib/vehicleData.ts:295-300`; `getEngineVariants` in `web/lib/vehicleData.ts:3389-3403`).
-I quattro modelli erano gia' a catalogo (`web/lib/vehicleData.ts:179`, `:189`, `:260`) e nessuno ha voci in
-`web/lib/engineExtensions.ts` (per Kawasaki esiste solo "Z H2", modello diverso): nessun doppione.
+Dallo scan del 30/11 `main` ha un solo cambiamento nuovo: la PR #141 (`78eed29`, unita con `ebc13f9`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+11/-4): modelli Aston Martin "Vanquish", Ferrari "F80", McLaren "750S" nelle estensioni del
+catalogo; motorizzazioni per Aston Martin "DBX" (aggiunta la DBX707, chiusa al 2023 la 550cv) e "Vanquish", McLaren "750S",
+Ferrari "F80" e Lexus "IS F". Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 55686e7 origin/main`),
+quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e'
+stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona
+insieme al codice che le usa (`getModels` in `web/lib/vehicleData.ts:295-300`; `getEngineVariants` in `web/lib/vehicleData.ts:3402-3416`).
+Controlli fatti: i nuovi modelli non erano gia' presenti nel catalogo base (`web/lib/vehicleData.ts:15`) ne' nelle estensioni; "IS F"
+e' selezionabile perche' gia' presente in `web/lib/catalogueSweep.ts:62`, quindi le nuove motorizzazioni sono raggiungibili dal form;
+nessuno dei cinque modelli ha voci in `web/lib/engineExtensions.ts`, quindi nessun doppione con nomi diversi.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un rilievo nuovo (M42, minore, dati di catalogo). I rilievi M1-M41 restano aperti come descritti.
+Nessun problema nuovo trovato. I rilievi M1-M42 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
