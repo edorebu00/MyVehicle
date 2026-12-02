@@ -257,7 +257,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     ],
     Husqvarna: ["701 Enduro", "Svartpilen 250", "Vitpilen 250"],
     "Indian Motorcycle": ["Chief", "Chieftain", "FTR", "Scout", "Springfield"],
-    Kawasaki: ["Eliminator", "GPZ900R", "H2", "KLR650", "KLX", "Ninja 250", "Versys-X 300", "W800", "Z400", "ZX-14R", "ZX-25R", "ZX-6R"],
+    Kawasaki: ["Eliminator", "GPZ900R", "H2", "KLR650", "KLX", "KX327", "KX327X", "Ninja 250", "Versys-X 300", "W800", "Z400", "ZX-14R", "ZX-25R", "ZX-6R"],
     KTM: [
       "125 Duke",
       "250 Duke",
@@ -278,7 +278,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Norton: ["Commando", "Dominator", "V4 SS"],
     Piaggio: ["1", "Ape", "Vespa 946"],
     "Royal Enfield": ["Bullet 350", "Electra", "Hunter 350", "Scram 411", "Shotgun 650", "Super Meteor 650"],
-    Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "Katana", "RG500", "TL1000R", "V-Strom 1050"],
+    Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "GSX-10R", "Katana", "RG500", "TL1000R", "V-Strom 1050"],
     Triumph: ["Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Trophy"],
     Vespa: ["946", "ET3", "GTV", "PX"],
     Yamaha: ["FZR1000", "MT-03", "MT-125", "Niken", "RD350", "TMAX", "V-Max", "WR250F", "XT600", "YZF-R3"],
@@ -3219,7 +3219,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       CB650R: [{ label: "649cc 95cv", yearFrom: 2019, yearTo: null }],
       "Africa Twin": [
         { label: "CRF1000L 998cc 95cv", yearFrom: 2016, yearTo: 2019 },
-        { label: "CRF1100L 1084cc 102cv", yearFrom: 2020, yearTo: null },
+        { label: "CRF1100L 1084cc 102cv", yearFrom: 2020, yearTo: 2026 },
+        { label: "CRF1150L 1131cc 119cv", yearFrom: 2027, yearTo: null },
       ],
       CB500F: [{ label: "471cc 47cv", yearFrom: 2013, yearTo: null }],
       Hornet: [
@@ -3251,6 +3252,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "Ninja 650": [{ label: "649cc 68cv", yearFrom: 2017, yearTo: null }],
       "Ninja ZX-10R": [{ label: "998cc 203cv", yearFrom: 2016, yearTo: null }],
       "ZX-4RR": [{ label: "399cc 80cv", yearFrom: 2024, yearTo: null }],
+      KX327: [{ label: "327cc 2T", yearFrom: 2027, yearTo: null }],
+      KX327X: [{ label: "327cc 2T", yearFrom: 2027, yearTo: null }],
       Z650: [{ label: "649cc 68cv", yearFrom: 2017, yearTo: null }],
       Z900: [{ label: "948cc 125cv", yearFrom: 2017, yearTo: null }],
       "Versys 650": [{ label: "649cc 68cv", yearFrom: 2015, yearTo: null }],
@@ -3330,6 +3333,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "GSX-R600": [{ label: "599cc 125cv", yearFrom: 2006, yearTo: null }],
       "GSX-R750": [{ label: "750cc 148cv", yearFrom: 2006, yearTo: null }],
       "GSX-R1000": [{ label: "999cc 202cv", yearFrom: 2017, yearTo: null }],
+      "GSX-10R": [{ label: "999cc 152cv", yearFrom: 2027, yearTo: null }],
       "GSX-S750": [{ label: "749cc 114cv", yearFrom: 2017, yearTo: null }],
       "GSX-S1000": [{ label: "999cc 152cv", yearFrom: 2015, yearTo: null }],
       Burgman: [
