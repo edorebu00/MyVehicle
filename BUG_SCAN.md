@@ -1,21 +1,22 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-01 (UTC), eseguita alle 01:20
+Data scan: 2026-12-02 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 30/11 `main` ha un solo cambiamento nuovo: la PR #141 (`78eed29`, unita con `ebc13f9`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+11/-4): modelli Aston Martin "Vanquish", Ferrari "F80", McLaren "750S" nelle estensioni del
-catalogo; motorizzazioni per Aston Martin "DBX" (aggiunta la DBX707, chiusa al 2023 la 550cv) e "Vanquish", McLaren "750S",
-Ferrari "F80" e Lexus "IS F". Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 55686e7 origin/main`),
-quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e'
-stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona
-insieme al codice che le usa (`getModels` in `web/lib/vehicleData.ts:295-300`; `getEngineVariants` in `web/lib/vehicleData.ts:3402-3416`).
-Controlli fatti: i nuovi modelli non erano gia' presenti nel catalogo base (`web/lib/vehicleData.ts:15`) ne' nelle estensioni; "IS F"
-e' selezionabile perche' gia' presente in `web/lib/catalogueSweep.ts:62`, quindi le nuove motorizzazioni sono raggiungibili dal form;
-nessuno dei cinque modelli ha voci in `web/lib/engineExtensions.ts`, quindi nessun doppione con nomi diversi.
+Dallo scan del 01/12 `main` ha un solo cambiamento nuovo: la PR #142 (`1aa0fdf`, unita con `1413477`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+3/-1): il modello Ferrari "Amalfi" nel catalogo base con la motorizzazione "3.9 V8 Turbo 640cv"
+(dal 2025) e la motorizzazione "SE 4.0 V8 Biturbo Plug-in Hybrid 800cv" (dal 2024) sotto Lamborghini "Urus". Nessun altro file sotto
+`web/` o `supabase/` e' cambiato (verificato con `git diff ebc13f9 origin/main`), quindi le route di `web/app/api/agent/*` e il resto
+del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i
+sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme al codice che le usa
+(`getModels` in `web/lib/vehicleData.ts:295-300`; `getEngineVariants` in `web/lib/vehicleData.ts:3404-3417`).
+Controlli fatti: "Amalfi" era gia' presente in `web/lib/catalogueSweep.ts:40`; `getModels` toglie i doppioni con un `Set`, quindi il
+menu lo mostra una sola volta (la voce in `catalogueSweep.ts` e' ora superflua, nessun effetto visibile). Ne' "Amalfi" ne' "Urus"
+hanno voci in `web/lib/engineExtensions.ts`, quindi nessun doppione con nomi diversi.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
+Un solo rilievo nuovo, minore e di catalogo (M43). I rilievi M1-M42 restano aperti come descritti.
 Nessun problema nuovo trovato. I rilievi M1-M42 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
@@ -368,6 +369,14 @@ propone solo il 2026, anno in cui quella versione non esiste. La 200cv (2015-202
 Proposta: togliere per ora la voce 2027 o reinserirla quando il 2027 sara' selezionabile.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39/U40.
 
+### M43 — Catalogo: Lamborghini Urus 650cv e Performante restano aperte accanto alla nuova SE (nuovo)
+File: `web/lib/vehicleData.ts:1828-1832`; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M13 e M21-M23, la PR #142 aggiunge la "SE 4.0 V8 Biturbo Plug-in Hybrid 800cv" dal 2024, ma "4.0 V8 Biturbo 650cv"
+(dal 2018) e "Performante 4.0 V8 666cv" (dal 2022) restano con `yearTo: null`: per una Urus del 2026 il menu offre anche versioni
+che la SE ha sostituito. La motorizzazione scelta finisce nel testo della ricerca IA.
+Proposta: confermare l'anno di fine delle versioni 650cv e Performante (U42).
+Non assegnato: l'arretrato blocca i nuovi task; e' comunque un dato di catalogo da confermare.
+
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
   catalogo recenti (#99-#104) modificano direttamente `ENGINE_DATA`. Nessun effetto per l'utente; spostare i dati sarebbe
@@ -437,6 +446,7 @@ Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di c
 - U39 — Aprilia RSV4 Obscure, Ducati Panigale V4 2027, Harley-Davidson Sprint 440, Moto Guzzi The Trip 500: decidere se tenere in catalogo versioni con inizio 2027; confermare le potenze della Hyundai Ioniq 3 (M36).
 - U40 — Kove 450R e Triumph Tiger 1200 158cv: stessa decisione di U39 sulle versioni con inizio 2027 (M37).
 - U41 — Kawasaki H2 209cv: stessa decisione di U39 sulle versioni con inizio 2027 (M42).
+- U42 — Lamborghini Urus: confermare l'anno di fine delle versioni 650cv e Performante, oggi aperte accanto alla SE del 2024 (M43).
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
