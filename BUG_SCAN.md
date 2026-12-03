@@ -1,23 +1,21 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-02 (UTC), eseguita alle 01:20
+Data scan: 2026-12-03 (UTC), eseguita alle 01:25
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 01/12 `main` ha un solo cambiamento nuovo: la PR #142 (`1aa0fdf`, unita con `1413477`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+3/-1): il modello Ferrari "Amalfi" nel catalogo base con la motorizzazione "3.9 V8 Turbo 640cv"
-(dal 2025) e la motorizzazione "SE 4.0 V8 Biturbo Plug-in Hybrid 800cv" (dal 2024) sotto Lamborghini "Urus". Nessun altro file sotto
-`web/` o `supabase/` e' cambiato (verificato con `git diff ebc13f9 origin/main`), quindi le route di `web/app/api/agent/*` e il resto
-del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i
-sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme al codice che le usa
-(`getModels` in `web/lib/vehicleData.ts:295-300`; `getEngineVariants` in `web/lib/vehicleData.ts:3404-3417`).
-Controlli fatti: "Amalfi" era gia' presente in `web/lib/catalogueSweep.ts:40`; `getModels` toglie i doppioni con un `Set`, quindi il
-menu lo mostra una sola volta (la voce in `catalogueSweep.ts` e' ora superflua, nessun effetto visibile). Ne' "Amalfi" ne' "Urus"
-hanno voci in `web/lib/engineExtensions.ts`, quindi nessun doppione con nomi diversi.
+Dallo scan del 02/12 `main` ha un solo cambiamento nuovo: la PR #143 (`f18aa1e`, unita con `727ee7a`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+7/-3): i modelli Kawasaki "KX327" e "KX327X" e Suzuki "GSX-10R" nelle estensioni del catalogo,
+con le relative motorizzazioni (tutte dal 2027), e la motorizzazione Honda "Africa Twin" "CRF1150L 1131cc 119cv" dal 2027, chiudendo
+la "CRF1100L" al 2026. Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 1413477 origin/main`), quindi
+le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata
+ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme
+al codice che le usa (`getEngineVariants` in `web/lib/vehicleData.ts`; menu degli anni in `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`).
+Controlli fatti: nessuno dei nuovi modelli ha voci in `web/lib/engineExtensions.ts` o in `web/lib/catalogueSweep.ts`, quindi nessun
+doppione; la chiusura della CRF1100L al 2026 e' coerente con l'inizio 2027 della CRF1150L.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un solo rilievo nuovo, minore e di catalogo (M43). I rilievi M1-M42 restano aperti come descritti.
-Nessun problema nuovo trovato. I rilievi M1-M42 restano aperti come descritti.
+Un solo rilievo nuovo, minore e di catalogo (M44). I rilievi M1-M43 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -377,6 +375,15 @@ che la SE ha sostituito. La motorizzazione scelta finisce nel testo della ricerc
 Proposta: confermare l'anno di fine delle versioni 650cv e Performante (U42).
 Non assegnato: l'arretrato blocca i nuovi task; e' comunque un dato di catalogo da confermare.
 
+### M44 — Catalogo: quattro nuove motorizzazioni della PR #143 iniziano nel 2027, oltre l'anno corrente (nuovo)
+File: `web/lib/vehicleData.ts:3223,3255-3256,3336` e modelli alle righe 260 e 281 (Honda "Africa Twin" "CRF1150L 1131cc 119cv", Kawasaki "KX327" e "KX327X" "327cc 2T", Suzuki
+"GSX-10R" "999cc 152cv", tutte con `yearFrom: 2027` e `yearTo: null`); codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M36, M37 e M42, l'ultimo anno e' `CURRENT_YEAR` (2026), quindi scegliendo una di queste versioni il menu degli anni
+propone solo il 2026, anno in cui non esiste. Per KX327, KX327X e GSX-10R e' l'unica motorizzazione del modello, quindi il modello
+compare nel menu ma non si puo' salvare con un anno coerente fino al 2027.
+Proposta: stessa decisione di U39 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
   catalogo recenti (#99-#104) modificano direttamente `ENGINE_DATA`. Nessun effetto per l'utente; spostare i dati sarebbe
@@ -447,6 +454,7 @@ Non assegnato: l'arretrato blocca i nuovi task; e' comunque un dato di catalogo 
 - U40 — Kove 450R e Triumph Tiger 1200 158cv: stessa decisione di U39 sulle versioni con inizio 2027 (M37).
 - U41 — Kawasaki H2 209cv: stessa decisione di U39 sulle versioni con inizio 2027 (M42).
 - U42 — Lamborghini Urus: confermare l'anno di fine delle versioni 650cv e Performante, oggi aperte accanto alla SE del 2024 (M43).
+- U43 — Honda Africa Twin CRF1150L, Kawasaki KX327/KX327X, Suzuki GSX-10R: stessa decisione di U39 sulle versioni con inizio 2027 (M44).
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
