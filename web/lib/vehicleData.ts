@@ -123,7 +123,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     SWM: ["Superdual", "Silver Vase"],
     Triumph: ["Street Triple", "Speed Triple", "Tiger 900", "Bonneville T120", "Trident 660"],
     Vespa: ["Primavera", "GTS", "Sprint", "50 Special", "Elettrica"],
-    Yamaha: ["MT-07", "MT-09", "MT-10", "YZF-R1", "YZF-R6", "YZF-R7", "YZF-R125", "Tracer 9", "Tenere 700", "NMAX", "XMAX", "Tricity", "Aerox", "XSR900"],
+    Yamaha: ["MT-07", "MT-09", "MT-10", "YZF-R1", "YZF-R6", "YZF-R7", "YZF-R9", "YZF-R125", "Tracer 9", "Tenere 700", "NMAX", "XMAX", "Tricity", "Aerox", "XSR900"],
     "Zero Motorcycles": ["SR/F", "DSR"],
   },
 };
@@ -208,7 +208,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     SsangYong: ["Actyon", "Musso", "Rodius", "Torres"],
     Seres: ["3", "5"],
     Škoda: ["105", "120", "1000 MB", "Elroq", "Epiq", "Favorit", "Felicia", "Forman", "Kushaq", "Peaq", "Slavia"],
-    Smart: ["#1", "#2", "#3", "Crossblade", "Roadster"],
+    Smart: ["#1", "#2", "#3", "#5", "Crossblade", "Roadster"],
     Subaru: ["360", "Alcyone", "Ascent", "Baja", "Justy", "Solterra", "SVX", "Tribeca", "Vivio"],
     Suzuki: ["Across", "Alto", "Cappuccino", "Celerio", "Kizashi", "Liana", "S-Presso", "Samurai", "Swace", "Wagon R+", "X-90", "e Vitara"],
     Tata: ["Indica", "Nano"],
@@ -223,7 +223,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Aprilia: ["Dorsoduro", "Falco", "Pegaso", "RS 457", "RS125", "RSV Mille", "Tuono V4"],
     Benelli: ["180S", "302R", "502 C", "Imperiale 400", "TRK 702"],
     Beta: ["Alp 200", "RR 300", "Urban"],
-    BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "K 100", "K 1600 GT", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "S 1000 R", "S 1000 XR"],
+    BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "K 100", "K 1600 GT", "M 1000 RR", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "S 1000 R", "S 1000 XR"],
     Ducati: ["748", "851", "916", "996", "999", "DesertX", "Desmosedici RR", "Monster SP", "Multistrada V4", "SuperSport", "XDiavel"],
     "Harley-Davidson": [
       "Breakout",
@@ -835,6 +835,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       A110: [
         { label: "1.8 Turbo 252cv", yearFrom: 2017, yearTo: null },
         { label: "1.8 Turbo S 300cv", yearFrom: 2019, yearTo: null },
+        { label: "1.8 Turbo R 300cv", yearFrom: 2022, yearTo: null },
       ],
       A290: [
         { label: "Elettrica 180cv", yearFrom: 2024, yearTo: null },
@@ -3166,6 +3167,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     },
     BMW: {
       "S 1000 RR": [{ label: "999cc 210cv", yearFrom: 2019, yearTo: null }],
+      "M 1000 RR": [
+        { label: "999cc 212cv", yearFrom: 2021, yearTo: 2024 },
+        { label: "999cc 218cv", yearFrom: 2025, yearTo: null },
+      ],
       "R 1250 GS": [{ label: "1254cc 136cv", yearFrom: 2019, yearTo: null }],
       "F 850 GS": [{ label: "853cc 95cv", yearFrom: 2018, yearTo: null }],
       "R nineT": [{ label: "1170cc 109cv", yearFrom: 2014, yearTo: null }],
@@ -3387,6 +3392,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "YZF-R1": [{ label: "998cc 200cv", yearFrom: 2015, yearTo: null }],
       "YZF-R6": [{ label: "599cc 118cv", yearFrom: 2006, yearTo: 2020 }],
       "YZF-R7": [{ label: "689cc 73cv", yearFrom: 2021, yearTo: null }],
+      "YZF-R9": [{ label: "890cc 119cv", yearFrom: 2025, yearTo: null }],
       "YZF-R125": [{ label: "125cc 15cv", yearFrom: 2019, yearTo: null }],
       Aerox: [{ label: "125cc 11cv", yearFrom: 2013, yearTo: null }],
       "XSR900": [{ label: "890cc 119cv", yearFrom: 2022, yearTo: null }],
