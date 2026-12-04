@@ -1,21 +1,22 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-03 (UTC), eseguita alle 01:25
+Data scan: 2026-12-04 (UTC), eseguita alle 01:30
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 02/12 `main` ha un solo cambiamento nuovo: la PR #143 (`f18aa1e`, unita con `727ee7a`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+7/-3): i modelli Kawasaki "KX327" e "KX327X" e Suzuki "GSX-10R" nelle estensioni del catalogo,
-con le relative motorizzazioni (tutte dal 2027), e la motorizzazione Honda "Africa Twin" "CRF1150L 1131cc 119cv" dal 2027, chiudendo
-la "CRF1100L" al 2026. Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff 1413477 origin/main`), quindi
-le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata
-ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme
-al codice che le usa (`getEngineVariants` in `web/lib/vehicleData.ts`; menu degli anni in `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`).
-Controlli fatti: nessuno dei nuovi modelli ha voci in `web/lib/engineExtensions.ts` o in `web/lib/catalogueSweep.ts`, quindi nessun
-doppione; la chiusura della CRF1100L al 2026 e' coerente con l'inizio 2027 della CRF1150L.
+Dallo scan del 03/12 `main` ha un solo cambiamento nuovo: la PR #144 (`1036034`, unita con `7c5016b`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+9/-3): il modello Yamaha "YZF-R9" (con motorizzazione "890cc 119cv" dal 2025), "#5" tra le Smart
+e "M 1000 RR" tra le BMW nelle estensioni del catalogo, le motorizzazioni BMW "M 1000 RR" (212cv 2021-2024, 218cv dal 2025) e la
+Alpine A110 "1.8 Turbo R 300cv" dal 2022. Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con
+`git diff 727ee7a origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan
+precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe
+cambiate, verificate di persona insieme al codice che le usa (`getModels` e `getEngineVariants` in `web/lib/vehicleData.ts:295-299` e
+`:3414-3428`).
+Controlli fatti: "#5" e "M 1000 RR" erano gia' in `web/lib/catalogueSweep.ts` e "M 1000 RR" anche in `web/lib/engineExtensions.ts`
+(vedi "Rilievi esaminati"); Yamaha "R9" e' gia' in `web/lib/catalogueSweep.ts` con un nome diverso (M45).
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un solo rilievo nuovo, minore e di catalogo (M44). I rilievi M1-M43 restano aperti come descritti.
+Un solo rilievo nuovo, minore e di catalogo (M45). I rilievi M1-M44 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -384,6 +385,15 @@ compare nel menu ma non si puo' salvare con un anno coerente fino al 2027.
 Proposta: stessa decisione di U39 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
+### M45 — Catalogo: Yamaha YZF-R9 selezionabile con due nomi di modello dopo la PR #144 (nuovo)
+File: `web/lib/vehicleData.ts:126` (modello "YZF-R9") e `:3395` (motorizzazione "890cc 119cv" dal 2025); `web/lib/catalogueSweep.ts:277`
+(modello "R9" tra le Yamaha, senza motorizzazioni).
+In pratica: come in M39, la stessa moto compare nel menu sia come "R9" (che ricade sul campo motore libero) sia come "YZF-R9" (con la
+sua motorizzazione); `getModels` scarta solo i nomi identici, quindi restano entrambe e due utenti con la stessa moto possono salvarla in
+modi diversi.
+Proposta: togliere "R9" dalla lista Yamaha di `catalogueSweep.ts`, lasciando "YZF-R9".
+Non assegnato: l'arretrato blocca i nuovi task.
+
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
   catalogo recenti (#99-#104) modificano direttamente `ENGINE_DATA`. Nessun effetto per l'utente; spostare i dati sarebbe
@@ -412,6 +422,11 @@ Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di c
   sia in `web/lib/engineExtensions.ts:912`, e il modello compare sia in `CATALOGUE_EXTENSIONS` (`:269`) sia in
   `web/lib/catalogueSweep.ts:262`. Le funzioni di unione scartano i doppioni, quindi il menu mostra una sola voce: ridondanza
   innocua, toglierla sarebbe riordino.
+
+- PR #144: BMW "M 1000 RR" ha ora le motorizzazioni sia in `ENGINE_DATA` (`web/lib/vehicleData.ts:3170-3173`) sia in
+  `web/lib/engineExtensions.ts:905` con la stessa etichetta "999cc 212cv"; prevale la voce di `ENGINE_DATA`, che chiude la 212cv al
+  2024, quindi il menu mostra due voci coerenti. Anche "#5" (Smart) e "M 1000 RR" nelle liste dei modelli erano gia' in
+  `web/lib/catalogueSweep.ts` e vengono scartati come doppioni. Ridondanza innocua, toglierla sarebbe riordino.
 
 ## Richiede intervento umano
 - U1 — Il limite d'uso condiviso si appoggia a righe che l'account puo' rimuovere: serve una struttura dedicata in `supabase/`.
@@ -455,6 +470,7 @@ Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di c
 - U41 — Kawasaki H2 209cv: stessa decisione di U39 sulle versioni con inizio 2027 (M42).
 - U42 — Lamborghini Urus: confermare l'anno di fine delle versioni 650cv e Performante, oggi aperte accanto alla SE del 2024 (M43).
 - U43 — Honda Africa Twin CRF1150L, Kawasaki KX327/KX327X, Suzuki GSX-10R: stessa decisione di U39 sulle versioni con inizio 2027 (M44).
+- U44 — Yamaha YZF-R9: confermare che "R9" in `web/lib/catalogueSweep.ts` vada tolto a favore di "YZF-R9" (M45); assegnabile quando l'arretrato lo permette.
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
