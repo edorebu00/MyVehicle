@@ -106,7 +106,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     Italjet: ["Dragster"],
     Keeway: ["RKS", "K300"],
     "Harley-Davidson": ["Sportster", "Fat Boy", "Street Bob", "Road King", "Pan America"],
-    Honda: ["CBR600RR", "CBR1000RR-R", "CB650R", "Africa Twin", "CB500F", "Hornet", "SH 125/150", "Forza", "Vision"],
+    Honda: ["CBR600RR", "CBR1000RR-R", "CB650R", "Africa Twin", "CB500F", "Hornet", "SH 125/150", "SH350i", "Forza", "Vision"],
     Husqvarna: ["Svartpilen 401", "Vitpilen 401", "Norden 901"],
     Kawasaki: ["Ninja 400", "Ninja 650", "Ninja ZX-10R", "Z650", "Z900", "Versys 650", "Versys 1000", "Vulcan S"],
     KTM: ["Duke 125", "Duke 390", "Duke 790", "Duke 890", "Duke 890 R", "1290 Super Duke", "Adventure 390", "Adventure 1290"],
@@ -3198,6 +3198,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "937cc 113cv", yearFrom: 2016, yearTo: 2020 },
       ],
       Scrambler: [{ label: "803cc 73cv", yearFrom: 2015, yearTo: null }],
+      DesertX: [{ label: "V2 890cc 110cv", yearFrom: 2026, yearTo: null }],
+      "DesertX Rally": [{ label: "890cc 110cv", yearFrom: 2026, yearTo: null }],
       Diavel: [
         { label: "1158cc 168cv V4", yearFrom: 2023, yearTo: null },
         { label: "1262cc 159cv", yearFrom: 2019, yearTo: 2022 },
@@ -3241,6 +3243,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "125cc 13cv", yearFrom: 2013, yearTo: null },
         { label: "150cc 14cv", yearFrom: 2013, yearTo: null },
       ],
+      SH350i: [{ label: "330cc 29cv", yearFrom: 2021, yearTo: null }],
       Forza: [
         { label: "125cc 15cv", yearFrom: 2015, yearTo: null },
         { label: "350cc 29cv", yearFrom: 2021, yearTo: null },
