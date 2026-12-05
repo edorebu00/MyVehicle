@@ -497,6 +497,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "12Cilindri": [{ label: "6.5 V12 830cv", yearFrom: 2024, yearTo: null }],
       Luce: [{ label: "Elettrica Quad Motor 122 kWh 1050cv", yearFrom: 2026, yearTo: null }],
       F80: [{ label: "3.0 V6 Turbo Ibrida 1200cv", yearFrom: 2024, yearTo: null }],
+      Testarossa: [
+        { label: "4.9 V12 390cv", yearFrom: 1984, yearTo: 1991 },
+        { label: "849 4.0 V8 Turbo Ibrida 1050cv", yearFrom: 2025, yearTo: null },
+      ],
     },
     Lada: {
       Niva: [{ label: "1.7 80cv", yearFrom: 1977, yearTo: null }],
@@ -1836,6 +1840,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "Murciélago": [{ label: "6.2 V12 580cv", yearFrom: 2001, yearTo: 2010 }],
       Revuelto: [{ label: "6.5 V12 Ibrida 1015cv", yearFrom: 2024, yearTo: null }],
       Temerario: [{ label: "4.0 V8 Biturbo Ibrida 920cv", yearFrom: 2025, yearTo: null }],
+      Jalpa: [{ label: "3.5 V8 255cv", yearFrom: 1981, yearTo: 1988 }],
     },
     Lancia: {
       Ypsilon: [
@@ -3139,6 +3144,12 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     "Zero Motorcycles": {
       "SR/F": [{ label: "Elettrica 110cv", yearFrom: 2019, yearTo: null }],
       DSR: [{ label: "Elettrica 70cv", yearFrom: 2019, yearTo: null }],
+    },
+    Energica: {
+      Experia: [{ label: "Elettrica 102cv", yearFrom: 2022, yearTo: null }],
+    },
+    Zontes: {
+      "703F": [{ label: "699cc 95cv", yearFrom: 2024, yearTo: null }],
     },
     Aprilia: {
       "RS 660": [{ label: "659cc 100cv", yearFrom: 2020, yearTo: null }],
