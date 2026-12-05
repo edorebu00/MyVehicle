@@ -1,22 +1,22 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-04 (UTC), eseguita alle 01:30
+Data scan: 2026-12-05 (UTC), eseguita alle 01:18
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 03/12 `main` ha un solo cambiamento nuovo: la PR #144 (`1036034`, unita con `7c5016b`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+9/-3): il modello Yamaha "YZF-R9" (con motorizzazione "890cc 119cv" dal 2025), "#5" tra le Smart
-e "M 1000 RR" tra le BMW nelle estensioni del catalogo, le motorizzazioni BMW "M 1000 RR" (212cv 2021-2024, 218cv dal 2025) e la
-Alpine A110 "1.8 Turbo R 300cv" dal 2022. Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con
-`git diff 727ee7a origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan
-precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe
-cambiate, verificate di persona insieme al codice che le usa (`getModels` e `getEngineVariants` in `web/lib/vehicleData.ts:295-299` e
-`:3414-3428`).
-Controlli fatti: "#5" e "M 1000 RR" erano gia' in `web/lib/catalogueSweep.ts` e "M 1000 RR" anche in `web/lib/engineExtensions.ts`
-(vedi "Rilievi esaminati"); Yamaha "R9" e' gia' in `web/lib/catalogueSweep.ts` con un nome diverso (M45).
+Dallo scan del 04/12 `main` ha un solo cambiamento nuovo: la PR #145 (`c0df906`, unita con `b5ecd69`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+4/-1): il modello Honda "SH350i" (motorizzazione "330cc 29cv" dal 2021) e le motorizzazioni
+Ducati "DesertX" ("V2 890cc 110cv" dal 2026) e "DesertX Rally" ("890cc 110cv" dal 2026). Nessun altro file sotto `web/` o `supabase/`
+e' cambiato (verificato con `git diff 7c5016b origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano
+quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione
+si e' concentrata sulle righe cambiate, verificate di persona insieme al codice che le usa (`getEngineVariants` in
+`web/lib/vehicleData.ts:3417-3431`, `web/lib/engineExtensions.ts:852` e la scelta degli anni in
+`web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`).
+Controlli fatti: "SH350i" non compare in altri elenchi del catalogo (nessun doppione); "DesertX" ha gia' una motorizzazione nelle
+estensioni (M46); "DesertX Rally" e' in `web/lib/catalogueSweep.ts:252` (M47).
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un solo rilievo nuovo, minore e di catalogo (M45). I rilievi M1-M44 restano aperti come descritti.
+Due rilievi nuovi, minori e di catalogo (M46, M47). I rilievi M1-M45 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -385,13 +385,30 @@ compare nel menu ma non si puo' salvare con un anno coerente fino al 2027.
 Proposta: stessa decisione di U39 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
-### M45 — Catalogo: Yamaha YZF-R9 selezionabile con due nomi di modello dopo la PR #144 (nuovo)
+### M45 — Catalogo: Yamaha YZF-R9 selezionabile con due nomi di modello dopo la PR #144 (invariato)
 File: `web/lib/vehicleData.ts:126` (modello "YZF-R9") e `:3395` (motorizzazione "890cc 119cv" dal 2025); `web/lib/catalogueSweep.ts:277`
 (modello "R9" tra le Yamaha, senza motorizzazioni).
 In pratica: come in M39, la stessa moto compare nel menu sia come "R9" (che ricade sul campo motore libero) sia come "YZF-R9" (con la
 sua motorizzazione); `getModels` scarta solo i nomi identici, quindi restano entrambe e due utenti con la stessa moto possono salvarla in
 modi diversi.
 Proposta: togliere "R9" dalla lista Yamaha di `catalogueSweep.ts`, lasciando "YZF-R9".
+Non assegnato: l'arretrato blocca i nuovi task.
+
+### M46 — Catalogo: Ducati DesertX propone dal 2026 sia la nuova "V2 890cc" sia la "937cc" ancora aperta (nuovo)
+File: `web/lib/vehicleData.ts:3201` ("V2 890cc 110cv" dal 2026, PR #145); `web/lib/engineExtensions.ts:852` ("937cc 110cv" dal 2022,
+`yearTo: null`).
+In pratica: `getEngineVariants` somma le due liste perche' le etichette sono diverse, quindi il menu della DesertX mostra entrambe le
+motorizzazioni e, scegliendo la 937cc, gli anni arrivano fino al 2026 anche se dal 2026 la moto monta il nuovo V2 890cc (stesso schema
+di M21-M23).
+Proposta: chiudere "937cc 110cv" in `engineExtensions.ts` con `yearTo: 2025`.
+Non assegnato: l'arretrato blocca i nuovi task.
+
+### M47 — Catalogo: Ducati DesertX Rally ha solo la versione 2026, gli esemplari 2024-2025 non sono selezionabili (nuovo)
+File: `web/lib/vehicleData.ts:3202` ("890cc 110cv" dal 2026); `web/lib/catalogueSweep.ts:252` (modello "DesertX Rally").
+In pratica: prima della PR #145 la DesertX Rally ricadeva sul campo motore libero; ora ha un'unica motorizzazione dal 2026, quindi chi
+ha una Rally 2024-2025 (motore 937cc) puo' scegliere solo "890cc" con anni 2026 oppure "Altro". Inoltre l'etichetta "890cc 110cv" non ha
+il prefisso "V2" usato per la DesertX alla riga precedente.
+Proposta: aggiungere "937cc 110cv" (2024-2025) alla DesertX Rally e uniformare l'etichetta in "V2 890cc 110cv"; anni da confermare (U46).
 Non assegnato: l'arretrato blocca i nuovi task.
 
 ## Rilievi esaminati e non trasformati in task
@@ -471,6 +488,8 @@ Non assegnato: l'arretrato blocca i nuovi task.
 - U42 — Lamborghini Urus: confermare l'anno di fine delle versioni 650cv e Performante, oggi aperte accanto alla SE del 2024 (M43).
 - U43 — Honda Africa Twin CRF1150L, Kawasaki KX327/KX327X, Suzuki GSX-10R: stessa decisione di U39 sulle versioni con inizio 2027 (M44).
 - U44 — Yamaha YZF-R9: confermare che "R9" in `web/lib/catalogueSweep.ts` vada tolto a favore di "YZF-R9" (M45); assegnabile quando l'arretrato lo permette.
+- U45 — Ducati DesertX: confermare la chiusura al 2025 della "937cc 110cv" ora che c'e' la V2 890cc del 2026 (M46); assegnabile quando l'arretrato lo permette.
+- U46 — Ducati DesertX Rally: confermare gli anni della versione 937cc (2024-2025) da aggiungere accanto alla 890cc del 2026 (M47).
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
