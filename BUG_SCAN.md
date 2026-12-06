@@ -1,22 +1,22 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-05 (UTC), eseguita alle 01:18
+Data scan: 2026-12-06 (UTC), eseguita alle 01:18
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 04/12 `main` ha un solo cambiamento nuovo: la PR #145 (`c0df906`, unita con `b5ecd69`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+4/-1): il modello Honda "SH350i" (motorizzazione "330cc 29cv" dal 2021) e le motorizzazioni
-Ducati "DesertX" ("V2 890cc 110cv" dal 2026) e "DesertX Rally" ("890cc 110cv" dal 2026). Nessun altro file sotto `web/` o `supabase/`
-e' cambiato (verificato con `git diff 7c5016b origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano
-quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione
-si e' concentrata sulle righe cambiate, verificate di persona insieme al codice che le usa (`getEngineVariants` in
-`web/lib/vehicleData.ts:3417-3431`, `web/lib/engineExtensions.ts:852` e la scelta degli anni in
-`web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`).
-Controlli fatti: "SH350i" non compare in altri elenchi del catalogo (nessun doppione); "DesertX" ha gia' una motorizzazione nelle
-estensioni (M46); "DesertX Rally" e' in `web/lib/catalogueSweep.ts:252` (M47).
+Dallo scan del 05/12 `main` ha un solo cambiamento nuovo: la PR #146 (`7256097`, unita con `2eca2e3`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+11): Ferrari "Testarossa" ("4.9 V12 390cv" 1984-1991 e "849 4.0 V8 Turbo Ibrida 1050cv" dal 2025),
+Lamborghini "Jalpa" ("3.5 V8 255cv" 1981-1988), Energica "Experia" ("Elettrica 102cv" dal 2022) e Zontes "703F" ("699cc 95cv" dal 2024).
+Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff b5ecd69 origin/main`), quindi le route di
+`web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la
+revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona insieme al codice che
+le usa (`getEngineVariants` in `web/lib/vehicleData.ts`, la scelta degli anni in `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`).
+Controlli fatti: i marchi "Energica" e "Zontes" compaiono una sola volta in `ENGINE_DATA` (nessuna chiave doppia che ne sovrascriva
+un'altra); "Testarossa" e "Jalpa" sono negli elenchi modelli (`web/lib/vehicleData.ts:162`, `:179`); "Experia" e "703F" sono in
+`web/lib/catalogueSweep.ts:283` e `:297`; nessuno dei quattro modelli ha voci in `web/lib/engineExtensions.ts`. Unico rilievo: M48.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Due rilievi nuovi, minori e di catalogo (M46, M47). I rilievi M1-M45 restano aperti come descritti.
+Un rilievo nuovo, minore e di catalogo (M48). I rilievi M1-M47 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -411,6 +411,15 @@ il prefisso "V2" usato per la DesertX alla riga precedente.
 Proposta: aggiungere "937cc 110cv" (2024-2025) alla DesertX Rally e uniformare l'etichetta in "V2 890cc 110cv"; anni da confermare (U46).
 Non assegnato: l'arretrato blocca i nuovi task.
 
+### M48 — Catalogo: la motorizzazione della "849 Testarossa" (2025) e' sotto il modello "Testarossa" del 1984, non sotto "849 Testarossa" (nuovo)
+File: `web/lib/vehicleData.ts:500-503` (modello "Testarossa" con "849 4.0 V8 Turbo Ibrida 1050cv" dal 2025, PR #146);
+`web/lib/catalogueSweep.ts:40` (modello separato "849 Testarossa", senza motorizzazioni).
+In pratica: chi sceglie Ferrari "Testarossa" (l'auto 1984-1991) vede anche il V8 ibrido 2025; chi sceglie il modello "849 Testarossa"
+non trova nessuna motorizzazione e ricade sul campo libero. La stessa auto e' quindi registrabile sotto due nomi di modello diversi
+(stesso schema di M45).
+Proposta: spostare "849 4.0 V8 Turbo Ibrida 1050cv" sotto la chiave "849 Testarossa" (eventualmente togliendo il prefisso "849" dall'etichetta).
+Non assegnato: l'arretrato blocca i nuovi task.
+
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
   catalogo recenti (#99-#104) modificano direttamente `ENGINE_DATA`. Nessun effetto per l'utente; spostare i dati sarebbe
@@ -490,6 +499,7 @@ Non assegnato: l'arretrato blocca i nuovi task.
 - U44 — Yamaha YZF-R9: confermare che "R9" in `web/lib/catalogueSweep.ts` vada tolto a favore di "YZF-R9" (M45); assegnabile quando l'arretrato lo permette.
 - U45 — Ducati DesertX: confermare la chiusura al 2025 della "937cc 110cv" ora che c'e' la V2 890cc del 2026 (M46); assegnabile quando l'arretrato lo permette.
 - U46 — Ducati DesertX Rally: confermare gli anni della versione 937cc (2024-2025) da aggiungere accanto alla 890cc del 2026 (M47).
+- U47 — Ferrari Testarossa: confermare che la motorizzazione 2025 vada spostata sotto il modello "849 Testarossa" (M48); assegnabile quando l'arretrato lo permette.
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
