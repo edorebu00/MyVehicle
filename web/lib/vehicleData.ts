@@ -18,7 +18,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     Autobianchi: ["Y10", "A112"],
     Audi: ["80/90", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q4 e-tron", "Q5", "Q7", "Q8", "Q8 e-tron", "Q9", "e-tron GT", "R8", "TT", "RS3", "RS4", "RS5", "RS6", "RS7", "RS Q3", "RS Q8", "TT RS"],
     Bentley: ["Bentayga", "Continental", "Flying Spur", "Mulsanne"],
-    BMW: ["Serie 1", "Serie 2", "Serie 3", "Serie 4", "Serie 5", "Serie 6", "Serie 7", "Serie 8", "M2", "M3", "M4", "M5", "M8", "X1", "X2", "X3", "X3 M", "X4", "X4 M", "X5", "X5 M", "X6", "X6 M", "X7", "Z1", "Z3", "Z4", "Z4 M", "i3", "i4", "i8", "iX", "iX1", "iX3"],
+    BMW: ["Serie 1", "Serie 2", "Serie 3", "Serie 4", "Serie 5", "Serie 6", "Serie 7", "Serie 8", "M2", "M3", "M4", "M5", "M8", "X1", "X2", "X3", "X3 M", "X4", "X4 M", "X5", "X5 M", "X6", "X6 M", "X7", "Z1", "Z3", "Z4", "Z4 M", "i3", "i4", "i8", "iX", "iX1", "iX3", "iX4", "iX5"],
     BYD: ["Atto 3", "Seal", "Dolphin", "Seal U"],
     Cadillac: ["Escalade"],
     Casalini: ["M20"],
@@ -150,7 +150,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Chrysler: ["300M", "Concorde", "Delta", "Grand Voyager", "LHS", "Neon", "Stratus", "Town & Country", "Voyager"],
     Citroën: ["AX", "BX", "C15", "C3 Pluriel", "C4 X", "C-Crosser", "C-Elysée", "C-Zero", "DS", "DS5", "Dyane", "Evasion", "GS", "SM", "Traction Avant", "Visa", "Xsara Picasso", "ZX"],
     Cupra: ["Raval", "Tavascan", "Terramar"],
-    Dacia: ["Bigster", "Duster III", "Sandero Stepway"],
+    Dacia: ["Bigster", "Duster III", "Sandero Stepway", "Striker"],
     Daihatsu: ["Charade", "Rocky", "Taft", "Wildcat"],
     DeLorean: ["DMC-12"],
     DFSK: ["E5", "Glory 500", "Glory 580", "Seres 3"],
@@ -1125,6 +1125,12 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "286cv", yearFrom: 2020, yearTo: null },
         { label: "xDrive50 469cv", yearFrom: 2026, yearTo: null },
       ],
+      iX4: [
+        { label: "40 xDrive Elettrica 374cv", yearFrom: 2026, yearTo: null },
+        { label: "50 xDrive Elettrica 469cv", yearFrom: 2026, yearTo: null },
+        { label: "M60 xDrive Elettrica 612cv", yearFrom: 2026, yearTo: null },
+      ],
+      iX5: [{ label: "60 xDrive Elettrica 578cv", yearFrom: 2026, yearTo: null }],
       X1: [
         { label: "18d 2.0 150cv", yearFrom: 2015, yearTo: null },
         { label: "20i 2.0 192cv", yearFrom: 2015, yearTo: null },
@@ -1329,6 +1335,11 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.8 Hybrid 155cv", yearFrom: 2025, yearTo: null },
         { label: "1.2 TCe ECO-G 140cv GPL", yearFrom: 2025, yearTo: null },
         { label: "Hybrid-G 150cv 4x4 GPL", yearFrom: 2026, yearTo: null },
+      ],
+      Striker: [
+        { label: "Mild Hybrid-G 140cv GPL", yearFrom: 2026, yearTo: null },
+        { label: "1.8 Hybrid 155cv", yearFrom: 2026, yearTo: null },
+        { label: "Hybrid 150cv 4x4", yearFrom: 2026, yearTo: null },
       ],
       Jogger: [
         { label: "1.0 TCe 110cv", yearFrom: 2022, yearTo: null },
