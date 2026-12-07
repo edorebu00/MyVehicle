@@ -87,7 +87,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     Tata: ["Safari", "Xenon"],
     Tesla: ["Model 3", "Model S", "Model X", "Model Y"],
     Toyota: ["Aygo", "iQ", "Yaris", "Yaris Cross", "Corolla", "Corolla Cross", "Celica", "Supra", "GT86", "GR86", "MR2", "C-HR", "RAV4", "Avensis", "Verso", "Highlander", "Camry", "Auris", "Prius", "Hilux", "Land Cruiser"],
-    Volkswagen: ["Polo", "Golf", "Scirocco", "Corrado", "Beetle", "Lupo", "Fox", "Jetta", "Passat", "Phaeton", "Arteon", "Sharan", "Touran", "Eos", "Tiguan", "T-Roc", "T-Cross", "Taigo", "Touareg", "Amarok", "Caddy", "Multivan", "Up!", "ID.3", "ID.4"],
+    Volkswagen: ["Polo", "Golf", "Scirocco", "Corrado", "Beetle", "Lupo", "Fox", "Jetta", "Passat", "Phaeton", "Arteon", "Sharan", "Touran", "Eos", "Tiguan", "T-Roc", "T-Cross", "Taigo", "Touareg", "Amarok", "Caddy", "Multivan", "Up!", "ID.3", "ID.4", "ID. Tiguan"],
     Volvo: ["240", "S40", "S60", "S80", "S90", "C30", "C70", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90", "EX30", "EC40"],
     XEV: ["Yoyo"],
     Xpeng: ["P7+"],
@@ -108,7 +108,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     "Harley-Davidson": ["Sportster", "Fat Boy", "Street Bob", "Road King", "Pan America"],
     Honda: ["CBR600RR", "CBR1000RR-R", "CB650R", "Africa Twin", "CB500F", "Hornet", "SH 125/150", "SH350i", "Forza", "Vision"],
     Husqvarna: ["Svartpilen 401", "Vitpilen 401", "Norden 901"],
-    Kawasaki: ["Ninja 400", "Ninja 650", "Ninja ZX-10R", "Z650", "Z900", "Versys 650", "Versys 1000", "Vulcan S"],
+    Kawasaki: ["Ninja 400", "Ninja 650", "Ninja ZX-6R", "Ninja ZX-10R", "Z650", "Z900", "Versys 650", "Versys 1000", "Vulcan S"],
     KTM: ["Duke 125", "Duke 390", "Duke 790", "Duke 890", "Duke 890 R", "1290 Super Duke", "Adventure 390", "Adventure 1290"],
     Kymco: ["People", "Agility"],
     Malaguti: ["Centro", "Madison"],
@@ -124,7 +124,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     Triumph: ["Street Triple", "Speed Triple", "Tiger 900", "Bonneville T120", "Trident 660"],
     Vespa: ["Primavera", "GTS", "Sprint", "50 Special", "Elettrica"],
     Yamaha: ["MT-07", "MT-09", "MT-10", "YZF-R1", "YZF-R6", "YZF-R7", "YZF-R9", "YZF-R125", "Tracer 9", "Tenere 700", "NMAX", "XMAX", "Tricity", "Aerox", "XSR900"],
-    "Zero Motorcycles": ["SR/F", "DSR"],
+    "Zero Motorcycles": ["SR/F", "DSR", "DSR/X"],
   },
 };
 
@@ -2937,6 +2937,11 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "GTX 4motion 299cv", yearFrom: 2022, yearTo: 2024 },
         { label: "GTX 4motion 340cv", yearFrom: 2024, yearTo: null },
       ],
+      "ID. Tiguan": [
+        { label: "Elettrica 58 kWh 190cv", yearFrom: 2027, yearTo: null },
+        { label: "Elettrica 77 kWh 286cv", yearFrom: 2027, yearTo: null },
+        { label: "4MOTION Elettrica 77 kWh 299cv", yearFrom: 2027, yearTo: null },
+      ],
       "ID. Buzz": [
         { label: "Elettrica 77 kWh 204cv", yearFrom: 2022, yearTo: 2024 },
         { label: "Elettrica 79 kWh 286cv", yearFrom: 2024, yearTo: null },
@@ -3155,6 +3160,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     "Zero Motorcycles": {
       "SR/F": [{ label: "Elettrica 110cv", yearFrom: 2019, yearTo: null }],
       DSR: [{ label: "Elettrica 70cv", yearFrom: 2019, yearTo: null }],
+      "DSR/X": [{ label: "Elettrica 100cv", yearFrom: 2022, yearTo: null }],
     },
     Energica: {
       Experia: [{ label: "Elettrica 102cv", yearFrom: 2022, yearTo: null }],
@@ -3280,6 +3286,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     Kawasaki: {
       "Ninja 400": [{ label: "399cc 45cv", yearFrom: 2018, yearTo: null }],
       "Ninja 650": [{ label: "649cc 68cv", yearFrom: 2017, yearTo: null }],
+      "Ninja ZX-6R": [{ label: "636cc 124cv", yearFrom: 2026, yearTo: null }],
       "Ninja ZX-10R": [{ label: "998cc 203cv", yearFrom: 2016, yearTo: null }],
       "ZX-4RR": [{ label: "399cc 80cv", yearFrom: 2024, yearTo: null }],
       KX327: [{ label: "327cc 2T", yearFrom: 2027, yearTo: null }],
