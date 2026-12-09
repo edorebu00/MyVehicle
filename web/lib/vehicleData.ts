@@ -278,7 +278,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     "MV Agusta": ["750 Sport", "F4", "Rush", "Superveloce", "Turismo Veloce Lusso"],
     Norton: ["Commando", "Dominator", "V4 SS"],
     Piaggio: ["1", "Ape", "Vespa 946"],
-    "Royal Enfield": ["Bullet 350", "Electra", "Hunter 350", "Scram 411", "Shotgun 650", "Super Meteor 650"],
+    "Royal Enfield": ["Bear 650", "Bullet 350", "Electra", "Hunter 350", "Scram 411", "Shotgun 650", "Super Meteor 650"],
     Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "GSX-10R", "Katana", "RG500", "SV-7GX", "TL1000R", "V-Strom 1050"],
     Triumph: ["Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Trophy"],
     Vespa: ["946", "ET3", "GTV", "PX"],
@@ -1850,7 +1850,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Diablo: [{ label: "5.7 V12 492cv", yearFrom: 1990, yearTo: 2001 }],
       Gallardo: [{ label: "5.0 V10 500cv", yearFrom: 2003, yearTo: 2013 }],
       "Murciélago": [{ label: "6.2 V12 580cv", yearFrom: 2001, yearTo: 2010 }],
-      Revuelto: [{ label: "6.5 V12 Ibrida 1015cv", yearFrom: 2024, yearTo: null }],
+      Revuelto: [
+        { label: "6.5 V12 Ibrida 1015cv", yearFrom: 2024, yearTo: null },
+        { label: "SV 6.5 V12 Ibrida 1065cv", yearFrom: 2026, yearTo: null },
+      ],
       Temerario: [{ label: "4.0 V8 Biturbo Ibrida 920cv", yearFrom: 2025, yearTo: null }],
       Jalpa: [{ label: "3.5 V8 255cv", yearFrom: 1981, yearTo: 1988 }],
     },
@@ -3123,6 +3126,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "300NK": [{ label: "292cc 29cv", yearFrom: 2019, yearTo: null }],
       "450MT": [{ label: "449cc 43cv", yearFrom: 2023, yearTo: null }],
       "700CL-X": [{ label: "693cc 74cv", yearFrom: 2022, yearTo: null }],
+      "450SR": [{ label: "449cc 47cv", yearFrom: 2023, yearTo: null }],
     },
     Fantic: {
       Caballero: [
@@ -3365,6 +3369,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "Scram 411": [{ label: "411cc 24cv", yearFrom: 2022, yearTo: null }],
       "Super Meteor 650": [{ label: "648cc 47cv", yearFrom: 2023, yearTo: null }],
       "Shotgun 650": [{ label: "648cc 47cv", yearFrom: 2024, yearTo: null }],
+      "Bear 650": [{ label: "648cc 47cv", yearFrom: 2025, yearTo: null }],
       "Guerrilla 450": [{ label: "452cc 40cv", yearFrom: 2024, yearTo: null }],
       "Himalayan 450": [{ label: "452cc 40cv", yearFrom: 2024, yearTo: null }],
       "Flying Flea C6": [{ label: "Elettrica 21cv", yearFrom: 2026, yearTo: null }],
@@ -3376,6 +3381,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "GSX-10R": [{ label: "999cc 152cv", yearFrom: 2027, yearTo: null }],
       "GSX-S750": [{ label: "749cc 114cv", yearFrom: 2017, yearTo: null }],
       "GSX-S1000": [{ label: "999cc 152cv", yearFrom: 2015, yearTo: null }],
+      "GSX-8S": [{ label: "776cc 83cv", yearFrom: 2023, yearTo: null }],
+      "GSX-8R": [{ label: "776cc 83cv", yearFrom: 2024, yearTo: null }],
       Burgman: [
         { label: "400cc 34cv", yearFrom: 2017, yearTo: null },
         { label: "650cc 55cv", yearFrom: 2013, yearTo: null },
