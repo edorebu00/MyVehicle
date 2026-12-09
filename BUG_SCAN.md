@@ -1,21 +1,20 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-08 (UTC), eseguita alle 01:18
+Data scan: 2026-12-09 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 07/12 `main` ha un solo cambiamento nuovo: la PR #148 (`91767ed`, unita con `4e8d0ab`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+10/-3): Volkswagen "ID. Tiguan" (3 versioni elettriche dal 2027), Kawasaki "Ninja ZX-6R"
-(1 versione dal 2026) e Zero Motorcycles "DSR/X" (1 versione dal 2022). Nessun altro file sotto `web/` o `supabase/` e' cambiato
-(verificato con `git diff caafc59 origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati
-negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata
-sulle righe cambiate, verificate di persona.
-Controlli fatti: ogni nuova chiave compare una sola volta in `ENGINE_DATA` (`:2940`, `:3163`, `:3289`); "DSR/X" era gia' tra i modelli
-Zero di `web/lib/catalogueSweep.ts:278`, ma `getModels` deduplica i nomi identici (`web/lib/vehicleData.ts:299`), quindi va bene.
-Trovati due rilievi minori nuovi (M49, M50), entrambi dati di catalogo.
+Dallo scan dell'08/12 `main` ha un solo cambiamento nuovo: la PR #149 (`0e16b3e`, unita con `7a9ddb0`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+6/-2): Honda "CBR500R Four", Kawasaki "KLE650" e Suzuki "SV-7GX", ciascuno con una sola
+motorizzazione dal 2027. Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff da1afbc HEAD`), quindi le
+route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata
+ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
+Controlli fatti: i tre nuovi nomi compaiono una sola volta in `CATALOGUE_EXTENSIONS` (`:245`, `:261`, `:282`, in ordine alfabetico) e in
+`ENGINE_DATA` (`:3255`, `:3293`, `:3384`); non esistono in `web/lib/catalogueSweep.ts` ne' in `web/lib/engineExtensions.ts`
+("CBR500R" a `engineExtensions.ts:874` e' un modello diverso, bicilindrico 471cc). Trovato un rilievo minore nuovo (M51).
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Due problemi minori nuovi (M49, M50). I rilievi M1-M48 restano aperti come descritti.
+Un problema minore nuovo (M51). I rilievi M1-M50 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -250,7 +249,7 @@ nel testo della ricerca IA. A differenza della Octavia nella stessa PR, la gener
 di M13 e M21-M25.
 Proposta: confermare l'anno di fine delle due voci 2018/2019 della Leaf (U35).
 
-### M31 — Catalogo: le nuove motorizzazioni del Duster di terza generazione stanno sotto "Duster", mentre "Duster III" resta senza motorizzazioni (nuovo)
+### M31 — Catalogo: le nuove motorizzazioni del Duster di terza generazione stanno sotto "Duster", mentre "Duster III" resta senza motorizzazioni 
 File: `web/lib/vehicleData.ts:1285-1293` (voci "Duster", PR #129); modello separato: `web/lib/vehicleData.ts:152` ("Duster III")
 In pratica l'elenco modelli Dacia contiene sia "Duster" sia "Duster III". Le versioni della generazione 2024 ("1.6 Hybrid 140cv",
 "1.2 TCe ECO-G 120cv GPL" e ora "1.8 Hybrid 155cv" e "Hybrid-G 150cv 4x4 GPL") stanno sotto "Duster", accanto a quelle della
@@ -258,14 +257,14 @@ generazione 2018 ancora aperte ("1.0 TCe 90cv", "1.3 TCe 150cv" con `yearTo: nul
 libero. La stessa auto puo' quindi essere salvata con due nomi di modello, come gia' visto in M17 e M29. E' una scelta di catalogo (U36).
 Proposta: decidere se le versioni 2024 vadano sotto "Duster III" (o togliere "Duster III") e confermare l'anno di fine delle versioni 2018.
 
-### M32 — Catalogo: la Fiat Grande Panda elettrica ha dal 2026 due versioni 113cv con etichette poco distinguibili (nuovo)
+### M32 — Catalogo: la Fiat Grande Panda elettrica ha dal 2026 due versioni 113cv con etichette poco distinguibili 
 File: `web/lib/vehicleData.ts:1440-1441` (PR #130)
 In pratica, per un'auto del 2026 il menu propone sia "Elettrica 113cv" (la versione 2024, senza indicazione della batteria e con
 `yearTo: null`) sia "Elettrica 54 kWh 113cv". Chi ha la versione con batteria standard non capisce quale scegliere, e la stessa auto
 puo' finire salvata con due etichette diverse. E' una scelta di catalogo (U37).
 Proposta: rinominare la prima in "Elettrica 44 kWh 113cv" (o simile) e confermare se resta in vendita dopo il 2026.
 
-### M33 — Catalogo: la marca XPeng compare due volte nel menu, e le nuove motorizzazioni stanno solo sotto la copia nuova (nuovo)
+### M33 — Catalogo: la marca XPeng compare due volte nel menu, e le nuove motorizzazioni stanno solo sotto la copia nuova 
 File: `web/lib/vehicleData.ts:93` ("Xpeng" in `VEHICLE_DATA`) e `:3021` ("Xpeng" in `ENGINE_DATA`), PR #132; marca gia' esistente:
 `web/lib/vehicleData.ts:219` (`CATALOGUE_EXTENSIONS`, "XPeng": G6, G9, P7) e `web/lib/catalogueSweep.ts:99` ("XPeng", che contiene
 gia' "P7+"); unione delle marche: `getMakes`, `web/lib/vehicleData.ts:285-290`; ricerca motorizzazioni: `getEngineVariants`, `:3327-3341`
@@ -276,7 +275,7 @@ Proposta: rinominare la chiave "Xpeng" in "XPeng" sia in `VEHICLE_DATA` sia in `
 Assegnabile (modifica sotto `web/`, nessuna scelta di prodotto: "XPeng" e' la grafia gia' usata nel repo), rinviato per l'arretrato.
 Nota minore: le etichette B03X usano la virgola decimale ("39,8 kWh") mentre B05/B10 accanto usano il punto ("56.2 kWh"): solo estetico.
 
-### M34 — Catalogo: anni di inizio e diciture delle nuove voci della PR #133 da confermare (nuovo)
+### M34 — Catalogo: anni di inizio e diciture delle nuove voci della PR #133 da confermare 
 File: `web/lib/vehicleData.ts:592-596` (BYD Seal 6, Shark 6), `:2240` (Opel Frontera "1.2 Turbo 100cv"), `:3261` (Flying Flea C6)
 In pratica l'elenco degli anni nel modulo del veicolo parte dal `yearFrom` della motorizzazione scelta: Shark 6 e Frontera
 "1.2 Turbo 100cv" hanno `yearFrom: 2026`, quindi un veicolo immatricolato nel 2025 (se la commercializzazione europea e' davvero
@@ -287,7 +286,7 @@ dalla "1.2 Turbo Hybrid 100cv" quasi omonima (`:2235`); l'etichetta Shark 6 ripe
 Proposta: confermare le date di lancio e, se 2025, portare `yearFrom` a 2025; allineare l'ordine delle parole nelle etichette BYD.
 Non assegnato: richiede la conferma di dati esterni (stesso schema di M10-M15).
 
-### M35 — Catalogo: nuove voci della PR #134 (AMG GT, Cayenne elettrica, Jaecoo 9) incomplete o sovrapposte (nuovo)
+### M35 — Catalogo: nuove voci della PR #134 (AMG GT, Cayenne elettrica, Jaecoo 9) incomplete o sovrapposte 
 File: `web/lib/vehicleData.ts:1999-2004` (AMG GT), `:2394-2395` (Cayenne), `web/lib/catalogueSweep.ts:53` e `web/lib/vehicleData.ts:420-432` (Jaecoo)
 In pratica:
 - AMG GT: la voce della prima generazione "4.0 V8 Turbo 476cv" (dal 2014) resta aperta fino all'anno corrente (`yearTo: null`)
@@ -305,7 +304,7 @@ Proposta: chiudere la "4.0 V8 Turbo 476cv" all'ultimo anno della prima generazio
 Non assegnato: l'arretrato blocca i nuovi task; inoltre anno di fine, potenze e motorizzazioni richiedono la conferma di dati esterni
 (stesso schema di M10-M15). Solo la rinomina delle etichette Cayenne sarebbe assegnabile senza dati esterni.
 
-### M36 — Catalogo: cinque nuove motorizzazioni della PR #135 iniziano nel 2027, oltre l'anno corrente (nuovo)
+### M36 — Catalogo: cinque nuove motorizzazioni della PR #135 iniziano nel 2027, oltre l'anno corrente 
 File: `web/lib/vehicleData.ts:3125` (Aprilia RSV4 "Obscure Spe.Ed."), `:3158-3159` (Ducati Panigale V4 "1103cc 218cv" e
 "V4 S 1103cc 218cv"), `:3187` (Harley-Davidson "Sprint 440"), `:3246` (Moto Guzzi "The Trip 500"); codice che le usa:
 `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
@@ -317,7 +316,7 @@ non c'e' ancora sovrapposizione. Da confermare anche la Hyundai Ioniq 3 (`:1651-
 Proposta: togliere per ora le voci 2027 (o spostarle a quando l'anno sara' selezionabile) e confermare le potenze della Ioniq 3.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre tenere o togliere voci future e' una scelta di catalogo (vedi U8, U17).
 
-### M37 — Catalogo: due nuove motorizzazioni della PR #136 iniziano nel 2027, oltre l'anno corrente (nuovo)
+### M37 — Catalogo: due nuove motorizzazioni della PR #136 iniziano nel 2027, oltre l'anno corrente 
 File: `web/lib/vehicleData.ts:3228` (Kove "450R" "443cc 65cv", unica motorizzazione del modello), `:3318` (Triumph "Tiger 1200"
 "1160cc 158cv"); codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
 In pratica: come in M36, con `yearTo: null` l'ultimo anno e' `CURRENT_YEAR` (2026), quindi scegliendo queste motorizzazioni il menu
@@ -326,7 +325,7 @@ di `web/lib/engineExtensions.ts:922` con la stessa etichetta) resta corretta.
 Proposta: togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39.
 
-### M38 — Catalogo: Ducati Streetfighter V2 con due motori sovrapposti dopo la PR #137 (nuovo)
+### M38 — Catalogo: Ducati Streetfighter V2 con due motori sovrapposti dopo la PR #137 
 File: `web/lib/vehicleData.ts:3178` ("890cc 120cv", dal 2025) e `web/lib/engineExtensions.ts:854` ("955cc 153cv", dal 2022,
 `yearTo: null`); codice che li unisce: `web/lib/vehicleData.ts:3370-3384`.
 In pratica: le due etichette sono diverse, quindi `getEngineVariants` le tiene entrambe; per una Streetfighter V2 del 2025 o 2026 il
@@ -336,7 +335,7 @@ riporta "659cc 110cv": la scheda di serie del monocilindrico e' intorno ai 77-78
 Proposta: chiudere la voce "955cc 153cv" in `engineExtensions.ts` con `yearTo: 2024` e correggere la potenza della 698 Mono.
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M39 — Catalogo: Maserati MC20 GT2 Stradale selezionabile in due modi dopo la PR #138 (nuovo)
+### M39 — Catalogo: Maserati MC20 GT2 Stradale selezionabile in due modi dopo la PR #138 
 File: `web/lib/vehicleData.ts:1937` (motorizzazione "GT2 Stradale 3.0 V6 Turbo 640cv" sotto "MC20") e
 `web/lib/catalogueSweep.ts:67` (modello a se' "GT2 Stradale" tra le Maserati, senza motorizzazioni).
 In pratica: la stessa auto compare sia come modello "GT2 Stradale" (che ricade sul campo motore libero) sia come motorizzazione
@@ -344,14 +343,14 @@ della MC20; due utenti con la stessa vettura possono salvarla in modi diversi.
 Proposta: togliere "GT2 Stradale" dalla lista Maserati di `catalogueSweep.ts`, lasciando la voce sotto MC20.
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M40 — Catalogo: anni della KTM Duke 890 R da ricontrollare (nuovo)
+### M40 — Catalogo: anni della KTM Duke 890 R da ricontrollare 
 File: `web/lib/vehicleData.ts:3243` ("889cc 121cv", `yearFrom: 2023`, `yearTo: null`).
 In pratica: la Duke 890 R e' in vendita dal model year 2020 ed e' stata sostituita dalla 990 Duke (gia' a catalogo dal 2024,
 riga 3246); con questi anni una 890 R del 2020-2022 non trova la propria motorizzazione e una del 2025 la trova ancora.
 Proposta: verificare e portare l'intervallo a `yearFrom: 2020`, `yearTo: 2023`. E' un dato da confermare (come M2).
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M41 — Catalogo: Honda CB1000 Hornet con tre motorizzazioni, una doppia, dopo la PR #139 (nuovo)
+### M41 — Catalogo: Honda CB1000 Hornet con tre motorizzazioni, una doppia, dopo la PR #139 
 File: `web/lib/vehicleData.ts:3214-3217` ("999cc 152cv" e "SP 999cc 157cv") e `web/lib/engineExtensions.ts:871`
 ("1000cc 157cv", dal 2024).
 In pratica: `getEngineVariants` unisce le due liste e scarta solo le etichette identiche, quindi il menu mostra tre voci; "1000cc 157cv"
@@ -359,7 +358,7 @@ e "SP 999cc 157cv" sono la stessa versione con etichette diverse, e la SP risult
 Proposta: togliere la voce "CB1000 Hornet" da `engineExtensions.ts`, lasciando le due di `vehicleData.ts`.
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M42 — Catalogo: Kawasaki H2 "998cc Turbo 209cv" inizia nel 2027, oltre l'anno corrente (nuovo)
+### M42 — Catalogo: Kawasaki H2 "998cc Turbo 209cv" inizia nel 2027, oltre l'anno corrente 
 File: `web/lib/vehicleData.ts:3250-3253` ("998cc Turbo 200cv" 2015-2026 e "998cc Turbo 209cv" dal 2027, `yearTo: null`); codice che
 le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
 In pratica: come in M36 e M37, con `yearTo: null` l'ultimo anno e' `CURRENT_YEAR` (2026), quindi scegliendo la 209cv il menu degli anni
@@ -367,7 +366,7 @@ propone solo il 2026, anno in cui quella versione non esiste. La 200cv (2015-202
 Proposta: togliere per ora la voce 2027 o reinserirla quando il 2027 sara' selezionabile.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39/U40.
 
-### M43 — Catalogo: Lamborghini Urus 650cv e Performante restano aperte accanto alla nuova SE (nuovo)
+### M43 — Catalogo: Lamborghini Urus 650cv e Performante restano aperte accanto alla nuova SE 
 File: `web/lib/vehicleData.ts:1828-1832`; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
 In pratica: come in M13 e M21-M23, la PR #142 aggiunge la "SE 4.0 V8 Biturbo Plug-in Hybrid 800cv" dal 2024, ma "4.0 V8 Biturbo 650cv"
 (dal 2018) e "Performante 4.0 V8 666cv" (dal 2022) restano con `yearTo: null`: per una Urus del 2026 il menu offre anche versioni
@@ -375,7 +374,7 @@ che la SE ha sostituito. La motorizzazione scelta finisce nel testo della ricerc
 Proposta: confermare l'anno di fine delle versioni 650cv e Performante (U42).
 Non assegnato: l'arretrato blocca i nuovi task; e' comunque un dato di catalogo da confermare.
 
-### M44 — Catalogo: quattro nuove motorizzazioni della PR #143 iniziano nel 2027, oltre l'anno corrente (nuovo)
+### M44 — Catalogo: quattro nuove motorizzazioni della PR #143 iniziano nel 2027, oltre l'anno corrente 
 File: `web/lib/vehicleData.ts:3223,3255-3256,3336` e modelli alle righe 260 e 281 (Honda "Africa Twin" "CRF1150L 1131cc 119cv", Kawasaki "KX327" e "KX327X" "327cc 2T", Suzuki
 "GSX-10R" "999cc 152cv", tutte con `yearFrom: 2027` e `yearTo: null`); codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
 In pratica: come in M36, M37 e M42, l'ultimo anno e' `CURRENT_YEAR` (2026), quindi scegliendo una di queste versioni il menu degli anni
@@ -393,7 +392,7 @@ modi diversi.
 Proposta: togliere "R9" dalla lista Yamaha di `catalogueSweep.ts`, lasciando "YZF-R9".
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M46 — Catalogo: Ducati DesertX propone dal 2026 sia la nuova "V2 890cc" sia la "937cc" ancora aperta (nuovo)
+### M46 — Catalogo: Ducati DesertX propone dal 2026 sia la nuova "V2 890cc" sia la "937cc" ancora aperta 
 File: `web/lib/vehicleData.ts:3201` ("V2 890cc 110cv" dal 2026, PR #145); `web/lib/engineExtensions.ts:852` ("937cc 110cv" dal 2022,
 `yearTo: null`).
 In pratica: `getEngineVariants` somma le due liste perche' le etichette sono diverse, quindi il menu della DesertX mostra entrambe le
@@ -402,7 +401,7 @@ di M21-M23).
 Proposta: chiudere "937cc 110cv" in `engineExtensions.ts` con `yearTo: 2025`.
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M47 — Catalogo: Ducati DesertX Rally ha solo la versione 2026, gli esemplari 2024-2025 non sono selezionabili (nuovo)
+### M47 — Catalogo: Ducati DesertX Rally ha solo la versione 2026, gli esemplari 2024-2025 non sono selezionabili 
 File: `web/lib/vehicleData.ts:3202` ("890cc 110cv" dal 2026); `web/lib/catalogueSweep.ts:252` (modello "DesertX Rally").
 In pratica: prima della PR #145 la DesertX Rally ricadeva sul campo motore libero; ora ha un'unica motorizzazione dal 2026, quindi chi
 ha una Rally 2024-2025 (motore 937cc) puo' scegliere solo "890cc" con anni 2026 oppure "Altro". Inoltre l'etichetta "890cc 110cv" non ha
@@ -410,7 +409,7 @@ il prefisso "V2" usato per la DesertX alla riga precedente.
 Proposta: aggiungere "937cc 110cv" (2024-2025) alla DesertX Rally e uniformare l'etichetta in "V2 890cc 110cv"; anni da confermare (U46).
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M48 — Catalogo: la motorizzazione della "849 Testarossa" (2025) e' sotto il modello "Testarossa" del 1984, non sotto "849 Testarossa" (nuovo)
+### M48 — Catalogo: la motorizzazione della "849 Testarossa" (2025) e' sotto il modello "Testarossa" del 1984, non sotto "849 Testarossa" 
 File: `web/lib/vehicleData.ts:500-503` (modello "Testarossa" con "849 4.0 V8 Turbo Ibrida 1050cv" dal 2025, PR #146);
 `web/lib/catalogueSweep.ts:40` (modello separato "849 Testarossa", senza motorizzazioni).
 In pratica: chi sceglie Ferrari "Testarossa" (l'auto 1984-1991) vede anche il V8 ibrido 2025; chi sceglie il modello "849 Testarossa"
@@ -419,7 +418,7 @@ non trova nessuna motorizzazione e ricade sul campo libero. La stessa auto e' qu
 Proposta: spostare "849 4.0 V8 Turbo Ibrida 1050cv" sotto la chiave "849 Testarossa" (eventualmente togliendo il prefisso "849" dall'etichetta).
 Non assegnato: l'arretrato blocca i nuovi task.
 
-### M49 — Catalogo: tutte e tre le motorizzazioni della Volkswagen ID. Tiguan (PR #148) iniziano nel 2027, oltre l'anno corrente (nuovo)
+### M49 — Catalogo: tutte e tre le motorizzazioni della Volkswagen ID. Tiguan (PR #148) iniziano nel 2027, oltre l'anno corrente 
 File: `web/lib/vehicleData.ts:2940-2944` ("Elettrica 58 kWh 190cv", "Elettrica 77 kWh 286cv", "4MOTION Elettrica 77 kWh 299cv", tutte
 con `yearFrom: 2027` e `yearTo: null`); modello alla riga 90; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
 In pratica: come in M36, M37, M42 e M44, l'ultimo anno e' `CURRENT_YEAR` (2026), quindi scegliendo una di queste versioni il menu degli
@@ -428,7 +427,7 @@ non si puo' salvare con un anno coerente fino al 2027.
 Proposta: stessa decisione di U39 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
-### M50 — Catalogo: Kawasaki ZX-6R selezionabile con due nomi di modello e dati diversi dopo la PR #148 (nuovo)
+### M50 — Catalogo: Kawasaki ZX-6R selezionabile con due nomi di modello e dati diversi dopo la PR #148 
 File: `web/lib/vehicleData.ts:111` e `:3289` (modello "Ninja ZX-6R", "636cc 124cv" dal 2026); `web/lib/vehicleData.ts:260` e
 `web/lib/engineExtensions.ts:886` (modello "ZX-6R", "636cc 130cv" dal 2013, `yearTo: null`).
 In pratica: come in M45, la stessa moto compare nel menu Kawasaki sia come "ZX-6R" sia come "Ninja ZX-6R"; `getModels` scarta solo i
@@ -436,6 +435,15 @@ nomi identici, quindi restano entrambe. Le due voci danno potenze diverse per lo
 sotto "Ninja ZX-6R", gli esemplari 2013-2025 non sono selezionabili.
 Proposta: tenere un solo nome di modello e riunire le motorizzazioni (130cv 2013-2025, 124cv dal 2026), dopo aver confermato le potenze.
 Non assegnato: l'arretrato blocca i nuovi task; potenze e nome da confermare (U49).
+
+### M51 — Catalogo: Honda CBR500R Four, Kawasaki KLE650 e Suzuki SV-7GX (PR #149) hanno solo motorizzazioni dal 2027 (nuovo)
+File: `web/lib/vehicleData.ts:3255` ("502cc 72cv"), `:3293` ("649cc 70cv") e `:3384` ("645cc 73cv"), tutte con `yearFrom: 2027` e
+`yearTo: null`; modelli alle righe 245, 261 e 282; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M49, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi scegliendo la
+motorizzazione il menu degli anni offre solo il 2026, anno in cui il modello non esiste. Essendo l'unica motorizzazione di ciascun
+modello, i tre modelli compaiono nel menu ma non si possono salvare con un anno coerente fino al 2027.
+Proposta: stessa decisione di U39/U48 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
@@ -519,6 +527,7 @@ Non assegnato: l'arretrato blocca i nuovi task; potenze e nome da confermare (U4
 - U47 — Ferrari Testarossa: confermare che la motorizzazione 2025 vada spostata sotto il modello "849 Testarossa" (M48); assegnabile quando l'arretrato lo permette.
 - U48 — Volkswagen ID. Tiguan: tutte le versioni partono dal 2027 (M49); stessa scelta di U39.
 - U49 — Kawasaki ZX-6R: scegliere un solo nome di modello e confermare le potenze 2013-2025 e dal 2026 (M50).
+- U50 — Honda CBR500R Four, Kawasaki KLE650, Suzuki SV-7GX: decidere se tenere ora le voci con anno di inizio 2027 (M51).
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
