@@ -1,20 +1,24 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-09 (UTC), eseguita alle 01:20
+Data scan: 2026-12-10 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan dell'08/12 `main` ha un solo cambiamento nuovo: la PR #149 (`0e16b3e`, unita con `7a9ddb0`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+6/-2): Honda "CBR500R Four", Kawasaki "KLE650" e Suzuki "SV-7GX", ciascuno con una sola
-motorizzazione dal 2027. Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff da1afbc HEAD`), quindi le
-route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata
-ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: i tre nuovi nomi compaiono una sola volta in `CATALOGUE_EXTENSIONS` (`:245`, `:261`, `:282`, in ordine alfabetico) e in
-`ENGINE_DATA` (`:3255`, `:3293`, `:3384`); non esistono in `web/lib/catalogueSweep.ts` ne' in `web/lib/engineExtensions.ts`
-("CBR500R" a `engineExtensions.ts:874` e' un modello diverso, bicilindrico 471cc). Trovato un rilievo minore nuovo (M51).
+Dallo scan del 09/12 `main` ha un solo cambiamento nuovo: la PR #150 (`a0182b2`, unita con `478002a`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+9/-2): Lamborghini "Revuelto" SV 1065cv dal 2026, Suzuki "GSX-8S" (dal 2023) e "GSX-8R"
+(dal 2024), CFMoto "450SR" (dal 2023) e Royal Enfield "Bear 650" (dal 2025). Nessun altro file sotto `web/` o `supabase/` e'
+cambiato (verificato con `git diff 7a9ddb0 origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano
+quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la
+revisione si e' concentrata sulle righe cambiate, verificate di persona.
+Controlli fatti: tutte le nuove motorizzazioni hanno anno di inizio entro il 2026, quindi sono selezionabili; nessuna chiave doppia
+negli oggetti di `ENGINE_DATA` (`:1853-1856`, `:3129`, `:3372`, `:3384-3385`); "Revuelto SV" non esiste come modello separato.
+Ridondanze innocue (vedi "Rilievi esaminati"): "GSX-8S" ha la stessa etichetta anche in `web/lib/engineExtensions.ts:890`, e
+"Bear 650" e' sia in `CATALOGUE_EXTENSIONS` (`:281`) sia in `web/lib/catalogueSweep.ts:271`; `getModels` e `getEngineVariants`
+scartano i doppioni, quindi il menu mostra una sola voce. "450SR" era gia' in `web/lib/catalogueSweep.ts:251` (ora ha anche la
+motorizzazione).
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema minore nuovo (M51). I rilievi M1-M50 restano aperti come descritti.
+Nessun problema nuovo trovato. I rilievi M1-M51 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -436,7 +440,7 @@ sotto "Ninja ZX-6R", gli esemplari 2013-2025 non sono selezionabili.
 Proposta: tenere un solo nome di modello e riunire le motorizzazioni (130cv 2013-2025, 124cv dal 2026), dopo aver confermato le potenze.
 Non assegnato: l'arretrato blocca i nuovi task; potenze e nome da confermare (U49).
 
-### M51 — Catalogo: Honda CBR500R Four, Kawasaki KLE650 e Suzuki SV-7GX (PR #149) hanno solo motorizzazioni dal 2027 (nuovo)
+### M51 — Catalogo: Honda CBR500R Four, Kawasaki KLE650 e Suzuki SV-7GX (PR #149) hanno solo motorizzazioni dal 2027
 File: `web/lib/vehicleData.ts:3255` ("502cc 72cv"), `:3293` ("649cc 70cv") e `:3384` ("645cc 73cv"), tutte con `yearFrom: 2027` e
 `yearTo: null`; modelli alle righe 245, 261 e 282; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
 In pratica: come in M49, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi scegliendo la
@@ -478,6 +482,10 @@ Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di c
   `web/lib/engineExtensions.ts:905` con la stessa etichetta "999cc 212cv"; prevale la voce di `ENGINE_DATA`, che chiude la 212cv al
   2024, quindi il menu mostra due voci coerenti. Anche "#5" (Smart) e "M 1000 RR" nelle liste dei modelli erano gia' in
   `web/lib/catalogueSweep.ts` e vengono scartati come doppioni. Ridondanza innocua, toglierla sarebbe riordino.
+
+- PR #150: Suzuki "GSX-8S" ha la stessa etichetta "776cc 83cv" sia in `ENGINE_DATA` (`web/lib/vehicleData.ts:3384`) sia in
+  `web/lib/engineExtensions.ts:890`, e Royal Enfield "Bear 650" compare sia in `CATALOGUE_EXTENSIONS` (`:281`) sia in
+  `web/lib/catalogueSweep.ts:271`. Le funzioni di unione scartano i doppioni: ridondanza innocua, toglierla sarebbe riordino.
 
 ## Richiede intervento umano
 - U1 — Il limite d'uso condiviso si appoggia a righe che l'account puo' rimuovere: serve una struttura dedicata in `supabase/`.
