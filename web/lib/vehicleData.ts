@@ -835,6 +835,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "2.0 T.Spark 150cv", yearFrom: 1995, yearTo: 2005 },
         { label: "3.2 V6 240cv", yearFrom: 2003, yearTo: 2005 },
       ],
+      "8C Competizione": [{ label: "4.7 V8 450cv", yearFrom: 2007, yearTo: 2010 }],
     },
     Alpine: {
       A110: [
@@ -1195,6 +1196,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "eDrive20 204cv", yearFrom: 2024, yearTo: null },
         { label: "xDrive30 313cv", yearFrom: 2024, yearTo: null },
       ],
+      M1: [{ label: "3.5 277cv", yearFrom: 1978, yearTo: 1981 }],
     },
     Citroën: {
       C1: [
@@ -2120,6 +2122,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       EQC: [{ label: "400 4Matic 408cv", yearFrom: 2019, yearTo: null }],
       EQE: [{ label: "350 292cv", yearFrom: 2022, yearTo: null }],
       EQS: [{ label: "450+ 333cv", yearFrom: 2021, yearTo: null }],
+      "SLS AMG": [
+        { label: "6.3 V8 571cv", yearFrom: 2010, yearTo: 2013 },
+        { label: "GT 6.3 V8 591cv", yearFrom: 2013, yearTo: 2015 },
+      ],
     },
     Mini: {
       Cooper: [
@@ -2196,6 +2202,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "3.8 V6 Biturbo 480cv", yearFrom: 2007, yearTo: null },
         { label: "Nismo 3.8 V6 600cv", yearFrom: 2014, yearTo: null },
       ],
+      "GT-R Nismo": [{ label: "3.8 V6 Biturbo 600cv", yearFrom: 2014, yearTo: null }],
       "370Z": [{ label: "3.7 V6 328cv", yearFrom: 2009, yearTo: 2020 }],
       Murano: [{ label: "3.5 V6 249cv", yearFrom: 2008, yearTo: 2016 }],
       Pathfinder: [{ label: "2.5 dCi 190cv", yearFrom: 2005, yearTo: 2014 }],
@@ -3401,6 +3408,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     },
     Triumph: {
       "Street Triple": [{ label: "765cc 128cv", yearFrom: 2017, yearTo: null }],
+      "Street Triple RS": [
+        { label: "765cc 121cv", yearFrom: 2017, yearTo: 2022 },
+        { label: "765cc 130cv", yearFrom: 2023, yearTo: null },
+      ],
       "Speed Triple": [{ label: "1160cc 178cv", yearFrom: 2021, yearTo: null }],
       "Tiger 900": [{ label: "888cc 95cv", yearFrom: 2020, yearTo: null }],
       "Tiger 1200": [
@@ -3424,6 +3435,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       ],
       Elettrica: [{ label: "Elettrica 4cv", yearFrom: 2019, yearTo: null }],
       "50 Special": [{ label: "50cc 2cv", yearFrom: 1969, yearTo: 1983 }],
+      "SS 180": [{ label: "181cc 10cv", yearFrom: 1964, yearTo: 1968 }],
     },
     Yamaha: {
       "MT-07": [{ label: "689cc 75cv", yearFrom: 2014, yearTo: null }],
