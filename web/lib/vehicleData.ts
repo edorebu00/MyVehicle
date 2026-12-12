@@ -659,8 +659,11 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       RX: [{ label: "450h Hybrid 313cv", yearFrom: 2022, yearTo: null }],
       IS: [{ label: "300h Hybrid 223cv", yearFrom: 2013, yearTo: null }],
       "IS F": [{ label: "5.0 V8 423cv", yearFrom: 2008, yearTo: 2014 }],
+      RC: [{ label: "300h Hybrid 223cv", yearFrom: 2015, yearTo: 2025 }],
+      "RC F": [{ label: "5.0 V8 477cv", yearFrom: 2014, yearTo: 2025 }],
       LC: [{ label: "500h Hybrid 359cv", yearFrom: 2017, yearTo: null }],
       LS: [{ label: "500h Hybrid 359cv", yearFrom: 2017, yearTo: null }],
+      LM: [{ label: "350h Hybrid 250cv", yearFrom: 2024, yearTo: null }],
       LBX: [
         { label: "1.5 Hybrid 136cv", yearFrom: 2023, yearTo: null },
         { label: "Morizo RR 1.6 Turbo 305cv", yearFrom: 2025, yearTo: null },
