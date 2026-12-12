@@ -220,7 +220,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Zeekr: ["001", "7X", "X"],
   },
   moto: {
-    Aprilia: ["Dorsoduro", "Falco", "Pegaso", "RS 457", "RS125", "RSV Mille", "Tuono V4"],
+    Aprilia: ["Dorsoduro", "Falco", "Pegaso", "RS 457", "RS125", "RSV Mille", "Tuono 457", "Tuono V4"],
     Benelli: ["180S", "302R", "502 C", "Imperiale 400", "TRK 702"],
     Beta: ["Alp 200", "RR 300", "Urban"],
     BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "K 100", "K 1600 GT", "M 1000 RR", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "S 1000 R", "S 1000 XR"],
@@ -1396,6 +1396,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "600": [
         { label: "Elettrica 154cv", yearFrom: 2023, yearTo: null },
         { label: "1.2 Hybrid 100cv", yearFrom: 2024, yearTo: null },
+        { label: "1.2 Hybrid 145cv", yearFrom: 2025, yearTo: null },
       ],
       "500X": [
         { label: "1.0 T3 120cv", yearFrom: 2018, yearTo: null },
@@ -2850,6 +2851,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "2.0 TSI R 310cv", yearFrom: 2017, yearTo: 2018 },
         { label: "2.0 TSI R 320cv", yearFrom: 2021, yearTo: 2023 },
         { label: "2.0 TSI R 333cv", yearFrom: 2024, yearTo: null },
+        { label: "1.5 TSI Hybrid 170cv", yearFrom: 2026, yearTo: null },
+        { label: "1.5 TSI Hybrid 136cv", yearFrom: 2026, yearTo: null },
       ],
       Scirocco: [
         { label: "1.4 TSI 122cv", yearFrom: 2008, yearTo: 2017 },
@@ -2907,6 +2910,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.5 TSI 150cv", yearFrom: 2017, yearTo: null },
         { label: "2.0 TDI 150cv", yearFrom: 2017, yearTo: null },
         { label: "R 2.0 TSI 300cv", yearFrom: 2019, yearTo: null },
+        { label: "1.5 TSI Hybrid 170cv", yearFrom: 2026, yearTo: null },
+        { label: "1.5 TSI Hybrid 136cv", yearFrom: 2026, yearTo: null },
       ],
       "T-Cross": [
         { label: "1.0 TSI 95cv", yearFrom: 2019, yearTo: null },
@@ -3194,6 +3199,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       ],
       "Shiver 900": [{ label: "896cc 95cv", yearFrom: 2017, yearTo: null }],
       "RS 457": [{ label: "457cc 48cv", yearFrom: 2024, yearTo: null }],
+      "Tuono 457": [{ label: "457cc 48cv", yearFrom: 2025, yearTo: null }],
       Scarabeo: [
         { label: "125cc 15cv", yearFrom: 2011, yearTo: null },
         { label: "300cc 22cv", yearFrom: 2011, yearTo: null },
