@@ -1028,6 +1028,11 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "220i 2.0 184cv", yearFrom: 2014, yearTo: null },
         { label: "M240i 3.0 374cv", yearFrom: 2017, yearTo: null },
       ],
+      "Serie 2 Active Tourer": [
+        { label: "218i 1.5 136cv", yearFrom: 2014, yearTo: null },
+        { label: "220i 2.0 Turbo 192cv", yearFrom: 2014, yearTo: 2021 },
+        { label: "220i 1.5 Turbo Hybrid 170cv", yearFrom: 2022, yearTo: null },
+      ],
       "Serie 3": [
         { label: "318d 2.0 150cv", yearFrom: 2012, yearTo: null },
         { label: "320d 2.0 190cv", yearFrom: 2012, yearTo: null },
@@ -1042,6 +1047,11 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "420d 2.0 190cv", yearFrom: 2013, yearTo: null },
         { label: "430i 2.0 258cv", yearFrom: 2013, yearTo: null },
         { label: "M440i 3.0 374cv", yearFrom: 2020, yearTo: null },
+      ],
+      "Serie 4 Gran Coupé": [
+        { label: "420i 2.0 184cv", yearFrom: 2014, yearTo: null },
+        { label: "430i 2.0 Turbo 245cv", yearFrom: 2014, yearTo: null },
+        { label: "M440i xDrive 3.0 374cv", yearFrom: 2021, yearTo: null },
       ],
       "Serie 5": [
         { label: "520d 2.0 190cv", yearFrom: 2017, yearTo: null },
@@ -2434,6 +2444,19 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "718 Spyder": [
         { label: "4.0 420cv", yearFrom: 2019, yearTo: null },
         { label: "RS 4.0 500cv", yearFrom: 2024, yearTo: null },
+      ],
+      Boxster: [
+        { label: "2.5 204cv", yearFrom: 1996, yearTo: 1999 },
+        { label: "2.7 220cv", yearFrom: 1999, yearTo: 2004 },
+        { label: "S 3.2 252cv", yearFrom: 1999, yearTo: 2004 },
+        { label: "2.7 265cv", yearFrom: 2012, yearTo: 2016 },
+        { label: "S 3.4 315cv", yearFrom: 2012, yearTo: 2016 },
+      ],
+      Cayman: [
+        { label: "2.7 245cv", yearFrom: 2005, yearTo: 2008 },
+        { label: "S 3.4 295cv", yearFrom: 2005, yearTo: 2008 },
+        { label: "2.7 275cv", yearFrom: 2012, yearTo: 2016 },
+        { label: "S 3.4 325cv", yearFrom: 2012, yearTo: 2016 },
       ],
       Panamera: [
         { label: "3.0 V6 330cv", yearFrom: 2016, yearTo: null },
