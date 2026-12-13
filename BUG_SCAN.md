@@ -1,17 +1,16 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-12 (UTC), eseguita alle 01:17
+Data scan: 2026-12-13 (UTC), eseguita alle 01:17
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan dell'11/12 `main` ha un solo cambiamento nuovo: la PR #152 (`0358812`, unita con `2795f3c`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+7/-1): Fiat "600" 1.2 Hybrid 145cv (dal 2025), VW "Golf" e "T-Roc" 1.5 TSI Hybrid 170cv/136cv
-(dal 2026) e il nuovo modello Aprilia "Tuono 457" (457cc 48cv dal 2025). Nessun altro file sotto `web/` o `supabase/` e' cambiato
-(verificato con `git diff 40483d3 origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli
-verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si
-e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: "Tuono 457" e' aggiunto sia all'elenco modelli Aprilia (`vehicleData.ts:223`) sia a `ENGINE_DATA` (`:3202`), una
-sola volta e senza doppioni in `catalogueSweep.ts`/`engineExtensions.ts`, quindi e' raggiungibile dal menu; le nuove voci di
-"600" (`:1399`), "Golf" (`:2854-2855`) e "T-Roc" (`:2913-2914`) hanno etichette non duplicate nel rispettivo modello e anni di inizio
-entro il 2026.
+Dallo scan del 12/12 `main` ha un solo cambiamento nuovo: la PR #153 (`cb0752d`, unita con `a3618ba`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+3): motorizzazioni Lexus "RC" 300h Hybrid 223cv (2015-2025), "RC F" 5.0 V8 477cv
+(2014-2025) e "LM" 350h Hybrid 250cv (dal 2024). Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con
+`git diff 2795f3c origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan
+precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle
+righe cambiate, verificate di persona.
+Controlli fatti: "RC", "RC F" e "LM" sono gia' nell'elenco modelli Lexus di `catalogueSweep.ts:62`, quindi le nuove voci di
+`ENGINE_DATA` (`vehicleData.ts:662-663`, `:666`) sono raggiungibili dal menu; compaiono una sola volta e non hanno doppioni in
+`engineExtensions.ts`; gli anni sono coerenti (inizio non successivo alla fine, nessun anno oltre il 2026).
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
