@@ -224,7 +224,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Benelli: ["180S", "302R", "502 C", "Imperiale 400", "TRK 702"],
     Beta: ["Alp 200", "RR 300", "Urban"],
     BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "K 100", "K 1600 GT", "M 1000 RR", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "S 1000 R", "S 1000 XR"],
-    Ducati: ["748", "851", "916", "996", "999", "DesertX", "Desmosedici RR", "Monster SP", "Multistrada V4", "SuperSport", "XDiavel"],
+    Ducati: ["748", "851", "916", "996", "999", "DesertX", "Desmosedici RR", "Monster SP", "Multistrada V4", "Multistrada V4 RS", "SuperSport", "XDiavel"],
     "Harley-Davidson": [
       "Breakout",
       "Electra Glide",
@@ -279,7 +279,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Norton: ["Commando", "Dominator", "V4 SS"],
     Piaggio: ["1", "Ape", "Vespa 946"],
     "Royal Enfield": ["Bear 650", "Bullet 350", "Electra", "Hunter 350", "Scram 411", "Shotgun 650", "Super Meteor 650"],
-    Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "GSX-10R", "Katana", "RG500", "SV-7GX", "TL1000R", "V-Strom 1050"],
+    Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "GSX-10R", "GSX-S1000GX", "Katana", "RG500", "SV-7GX", "TL1000R", "V-Strom 1050"],
     Triumph: ["Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Trophy"],
     Vespa: ["946", "ET3", "GTV", "PX"],
     Yamaha: ["FZR1000", "MT-03", "MT-125", "Niken", "RD350", "TMAX", "V-Max", "WR250F", "XT600", "YZF-R3"],
@@ -3244,10 +3244,16 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "999cc 218cv", yearFrom: 2025, yearTo: null },
       ],
       "R 1250 GS": [{ label: "1254cc 136cv", yearFrom: 2019, yearTo: null }],
+      "R 1300 GS": [{ label: "1300cc 145cv", yearFrom: 2024, yearTo: null }],
       "F 850 GS": [{ label: "853cc 95cv", yearFrom: 2018, yearTo: null }],
       "R nineT": [{ label: "1170cc 109cv", yearFrom: 2014, yearTo: null }],
       "G 310 R": [{ label: "313cc 34cv", yearFrom: 2017, yearTo: null }],
       "F 900 R": [{ label: "895cc 105cv", yearFrom: 2020, yearTo: null }],
+      "S 1000 R": [
+        { label: "999cc 160cv", yearFrom: 2014, yearTo: 2016 },
+        { label: "999cc 165cv", yearFrom: 2017, yearTo: 2024 },
+        { label: "999cc 170cv", yearFrom: 2025, yearTo: null },
+      ],
     },
     Ducati: {
       "Panigale V4": [
@@ -3269,6 +3275,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1158cc 170cv V4", yearFrom: 2021, yearTo: null },
         { label: "937cc 113cv", yearFrom: 2016, yearTo: 2020 },
       ],
+      "Multistrada V4 RS": [{ label: "1103cc 180cv", yearFrom: 2024, yearTo: null }],
       Scrambler: [{ label: "803cc 73cv", yearFrom: 2015, yearTo: null }],
       DesertX: [{ label: "V2 890cc 110cv", yearFrom: 2026, yearTo: null }],
       "DesertX Rally": [{ label: "890cc 110cv", yearFrom: 2026, yearTo: null }],
@@ -3339,6 +3346,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       KX327X: [{ label: "327cc 2T", yearFrom: 2027, yearTo: null }],
       Z650: [{ label: "649cc 68cv", yearFrom: 2017, yearTo: null }],
       Z900: [{ label: "948cc 125cv", yearFrom: 2017, yearTo: null }],
+      "Z H2": [{ label: "998cc Turbo 200cv", yearFrom: 2020, yearTo: null }],
       "Versys 650": [{ label: "649cc 68cv", yearFrom: 2015, yearTo: null }],
       "Versys 1000": [{ label: "1043cc 120cv", yearFrom: 2019, yearTo: null }],
       "Vulcan S": [{ label: "649cc 61cv", yearFrom: 2015, yearTo: null }],
@@ -3420,6 +3428,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "GSX-10R": [{ label: "999cc 152cv", yearFrom: 2027, yearTo: null }],
       "GSX-S750": [{ label: "749cc 114cv", yearFrom: 2017, yearTo: null }],
       "GSX-S1000": [{ label: "999cc 152cv", yearFrom: 2015, yearTo: null }],
+      "GSX-S1000GX": [{ label: "999cc 152cv", yearFrom: 2024, yearTo: null }],
       "GSX-8S": [{ label: "776cc 83cv", yearFrom: 2023, yearTo: null }],
       "GSX-8R": [{ label: "776cc 83cv", yearFrom: 2024, yearTo: null }],
       Burgman: [
