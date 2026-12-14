@@ -1,16 +1,17 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-13 (UTC), eseguita alle 01:17
+Data scan: 2026-12-14 (UTC), eseguita alle 01:17
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 12/12 `main` ha un solo cambiamento nuovo: la PR #153 (`cb0752d`, unita con `a3618ba`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+3): motorizzazioni Lexus "RC" 300h Hybrid 223cv (2015-2025), "RC F" 5.0 V8 477cv
-(2014-2025) e "LM" 350h Hybrid 250cv (dal 2024). Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con
-`git diff 2795f3c origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan
+Dallo scan del 13/12 `main` ha un solo cambiamento nuovo: la PR #154 (`1a15e06`, unita con `ba1b54a`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+23): motorizzazioni BMW "Serie 2 Active Tourer" e "Serie 4 Gran Coupé" e Porsche "Boxster"
+e "Cayman" (prime generazioni). Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con
+`git diff a3618ba origin/main`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan
 precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle
 righe cambiate, verificate di persona.
-Controlli fatti: "RC", "RC F" e "LM" sono gia' nell'elenco modelli Lexus di `catalogueSweep.ts:62`, quindi le nuove voci di
-`ENGINE_DATA` (`vehicleData.ts:662-663`, `:666`) sono raggiungibili dal menu; compaiono una sola volta e non hanno doppioni in
-`engineExtensions.ts`; gli anni sono coerenti (inizio non successivo alla fine, nessun anno oltre il 2026).
+Controlli fatti: i quattro modelli sono gia' negli elenchi modelli di `vehicleData.ts:145` (BMW) e `:201` (Porsche), con la stessa
+grafia (stessa codifica di "é"), quindi le nuove voci di `ENGINE_DATA` (`vehicleData.ts:1031`, `:1051`, `:2448`, `:2455`) sono
+raggiungibili dal menu; ogni chiave compare una sola volta, non ci sono doppioni in `engineExtensions.ts` e non si sovrappongono
+alle voci distinte "718 Boxster"/"718 Cayman"; gli anni sono coerenti (inizio non successivo alla fine, nessun anno oltre il 2026).
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
