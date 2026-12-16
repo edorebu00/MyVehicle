@@ -97,7 +97,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     Benelli: ["TRK 502", "Leoncino 500", "752 S", "TNT 125"],
     Beta: ["RR 350", "Xtrainer"],
     BMW: ["S 1000 RR", "R 1250 GS", "F 850 GS", "R nineT", "G 310 R", "F 900 R"],
-    CFMoto: ["300NK", "450MT", "700CL-X"],
+    CFMoto: ["300NK", "450MT", "700CL-X", "800MT"],
     Bimota: ["Tesi H2", "KB4"],
     Ducati: ["Panigale V4", "Panigale V2", "Monster", "Multistrada", "Scrambler", "Diavel", "Streetfighter V4", "Streetfighter V2", "Hypermotard", "Hypermotard 698 Mono"],
     Fantic: ["Caballero"],
@@ -280,7 +280,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Piaggio: ["1", "Ape", "Vespa 946"],
     "Royal Enfield": ["Bear 650", "Bullet 350", "Electra", "Hunter 350", "Scram 411", "Shotgun 650", "Super Meteor 650"],
     Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "GSX-10R", "GSX-S1000GX", "Katana", "RG500", "SV-7GX", "TL1000R", "V-Strom 1050"],
-    Triumph: ["Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Trophy"],
+    Triumph: ["Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Tiger Sport 660", "Trophy"],
     Vespa: ["946", "ET3", "GTV", "PX"],
     Yamaha: ["FZR1000", "MT-03", "MT-125", "Niken", "RD350", "TMAX", "V-Max", "WR250F", "XT600", "YZF-R3"],
   },
@@ -746,6 +746,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "2.0 Turbo 200cv", yearFrom: 2016, yearTo: null },
         { label: "2.2 Diesel 160cv", yearFrom: 2016, yearTo: null },
         { label: "2.2 Diesel 190cv", yearFrom: 2016, yearTo: null },
+        { label: "2.0 Turbo Veloce 280cv", yearFrom: 2016, yearTo: null },
         { label: "2.9 V6 Bi-Turbo Quadrifoglio 510cv", yearFrom: 2016, yearTo: null },
         { label: "2.9 V6 Bi-Turbo Quadrifoglio Luna Rossa 520cv", yearFrom: 2026, yearTo: null },
         { label: "2.9 V6 Bi-Turbo GTA 540cv", yearFrom: 2020, yearTo: 2021 },
@@ -766,6 +767,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Stelvio: [
         { label: "2.0 Turbo 200cv", yearFrom: 2017, yearTo: null },
         { label: "2.2 Diesel 190cv", yearFrom: 2017, yearTo: null },
+        { label: "2.0 Turbo Q4 Veloce 280cv", yearFrom: 2017, yearTo: null },
         { label: "2.9 V6 Bi-Turbo Quadrifoglio 510cv", yearFrom: 2018, yearTo: null },
         { label: "2.9 V6 Bi-Turbo Quadrifoglio Q4 520cv", yearFrom: 2026, yearTo: null },
       ],
@@ -2730,6 +2732,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.2 Dualjet 90cv", yearFrom: 2017, yearTo: null },
         { label: "1.4 Boosterjet Sport 140cv", yearFrom: 2018, yearTo: null },
         { label: "1.2 Dualjet Hybrid 82cv", yearFrom: 2024, yearTo: null },
+        { label: "Sport 1.6 136cv", yearFrom: 2012, yearTo: 2017 },
       ],
       Vitara: [
         { label: "1.4 Boosterjet 129cv", yearFrom: 2015, yearTo: null },
@@ -3165,6 +3168,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "450MT": [{ label: "449cc 43cv", yearFrom: 2023, yearTo: null }],
       "700CL-X": [{ label: "693cc 74cv", yearFrom: 2022, yearTo: null }],
       "450SR": [{ label: "449cc 47cv", yearFrom: 2023, yearTo: null }],
+      "800MT": [{ label: "799cc 91cv", yearFrom: 2022, yearTo: null }],
     },
     Fantic: {
       Caballero: [
@@ -3460,7 +3464,14 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1160cc 158cv", yearFrom: 2027, yearTo: null },
       ],
       "Bonneville T120": [{ label: "1200cc 80cv", yearFrom: 2016, yearTo: null }],
-      "Trident 660": [{ label: "660cc 81cv", yearFrom: 2021, yearTo: null }],
+      "Trident 660": [
+        { label: "660cc 81cv", yearFrom: 2021, yearTo: 2025 },
+        { label: "660cc 95cv", yearFrom: 2026, yearTo: null },
+      ],
+      "Tiger Sport 660": [
+        { label: "660cc 81cv", yearFrom: 2022, yearTo: 2025 },
+        { label: "660cc 95cv", yearFrom: 2026, yearTo: null },
+      ],
       "Speed 400": [{ label: "398cc 40cv", yearFrom: 2024, yearTo: null }],
       "Scrambler 400 X": [{ label: "398cc 40cv", yearFrom: 2024, yearTo: null }],
     },
