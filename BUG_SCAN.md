@@ -1,21 +1,22 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-15 (UTC), eseguita alle 01:17
+Data scan: 2026-12-16 (UTC), eseguita alle 01:17
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 14/12 `main` ha un solo cambiamento nuovo: la PR #155 (`f2ab83c`, unita con `4970355`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+11 -2): modelli "Multistrada V4 RS" (Ducati) e "GSX-S1000GX" (Suzuki) negli elenchi moto e
-motorizzazioni per BMW "R 1300 GS" e "S 1000 R", Ducati "Multistrada V4 RS", Kawasaki "Z H2" e Suzuki "GSX-S1000GX". Nessun altro
-file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff`), quindi le route di `web/app/api/agent/*` e il resto del
-codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i
-sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: tutti e cinque i modelli sono raggiungibili dal menu (elenchi di `vehicleData.ts:226-227` e `:282`, "Z H2" in
-`web/lib/catalogueSweep.ts`); ogni chiave compare una sola volta in `ENGINE_DATA`; gli anni sono coerenti (inizio non successivo
-alla fine, nessun anno oltre il 2026). "R 1300 GS" e "Z H2" esistevano gia' in `web/lib/engineExtensions.ts`: vedi M52.
+Dallo scan del 15/12 `main` ha un solo cambiamento nuovo: la PR #156 (`a236e96`, unita con `a0d2be1`), che aggiunge solo dati di
+catalogo in `web/lib/vehicleData.ts` (+14 -3): modelli CFMoto "800MT" e Triumph "Tiger Sport 660" negli elenchi moto; motorizzazioni
+Alfa Romeo Giulia "2.0 Turbo Veloce 280cv" e Stelvio "2.0 Turbo Q4 Veloce 280cv", Suzuki Swift "Sport 1.6 136cv" (2012-2017),
+CFMoto "800MT", Triumph "Tiger Sport 660" e una seconda motorizzazione 2026 per "Trident 660". Nessun altro file sotto `web/` o
+`supabase/` e' cambiato (verificato con `git diff`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli
+verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si
+e' concentrata sulle righe cambiate, verificate di persona.
+Controlli fatti: i nuovi modelli sono raggiungibili dal menu (`vehicleData.ts:100` e `:283`); ogni chiave compare una sola volta in
+`ENGINE_DATA`; gli anni sono coerenti (inizio non successivo alla fine, nessun anno oltre il 2026); "Trident 660" chiude la 81cv al
+2025 e apre la 95cv dal 2026 senza sovrapposizioni. "800MT" esisteva gia' in `web/lib/engineExtensions.ts`: vedi M53.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema nuovo (minore, M52). I rilievi M1-M51 restano aperti come descritti.
+Un problema nuovo (minore, M53). I rilievi M1-M52 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -454,6 +455,14 @@ finire salvati con due etichette diverse. Per "R 1300 GS" l'etichetta coincide, 
 `engineExtensions.ts:902` (dal 2023) resta inutile e in contrasto con quella di `ENGINE_DATA` (dal 2024), che e' quella usata.
 Proposta: togliere le voci "Z H2" e "R 1300 GS" da `web/lib/engineExtensions.ts`, lasciando quelle di `ENGINE_DATA`.
 Non assegnato: l'arretrato blocca i nuovi task; correzione assegnabile appena l'arretrato lo permette.
+
+### M53 — Catalogo: CFMoto 800MT mostra due motorizzazioni diverse per lo stesso motore (PR #156)
+File: `web/lib/vehicleData.ts:3171` ("799cc 91cv", dal 2022) e `web/lib/engineExtensions.ts:987` ("799cc 95cv", dal 2021); unione in
+`getEngineVariants` (`web/lib/vehicleData.ts:3521-3535`), che toglie i doppioni solo a parita' di etichetta.
+In pratica: come in M52, per una 800MT il menu motorizzazioni propone due voci per lo stesso motore con potenze e anni di inizio
+diversi, e veicoli uguali possono essere salvati con due etichette diverse.
+Proposta: tenere una sola voce (quella di `ENGINE_DATA` oppure quella delle estensioni, uniformando potenza e anno) e togliere l'altra.
+Non assegnato: l'arretrato blocca i nuovi task; la scelta del dato corretto (91 o 95 cv, 2021 o 2022) e' di catalogo.
 
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
