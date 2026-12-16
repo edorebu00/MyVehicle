@@ -2496,6 +2496,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "RS 220 Trophy 1.6 Turbo 220cv", yearFrom: 2016, yearTo: 2019 },
         { label: "1.2 TCe 115cv", yearFrom: 2025, yearTo: null },
         { label: "1.6 E-Tech Hybrid 160cv", yearFrom: 2025, yearTo: null },
+        { label: "1.2 TCe ECO-G 120cv GPL", yearFrom: 2026, yearTo: null },
       ],
       Symbioz: [
         { label: "Mild Hybrid 1.2 140cv", yearFrom: 2024, yearTo: null },
@@ -2586,7 +2587,9 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "Elettrica e-Mii 83cv", yearFrom: 2019, yearTo: 2022 },
       ],
       Ibiza: [
+        { label: "1.0 MPI 80cv", yearFrom: 2017, yearTo: null },
         { label: "1.0 TSI 95cv", yearFrom: 2017, yearTo: null },
+        { label: "1.0 TSI 115cv", yearFrom: 2026, yearTo: null },
         { label: "1.5 TSI 150cv FR", yearFrom: 2017, yearTo: null },
         { label: "Cupra 1.8 TSI 192cv", yearFrom: 2015, yearTo: 2017 },
       ],
@@ -2838,6 +2841,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "C-HR": [
         { label: "1.8 Hybrid 122cv", yearFrom: 2016, yearTo: null },
         { label: "2.0 Hybrid 184cv", yearFrom: 2020, yearTo: null },
+        { label: "2.0 Plug-in Hybrid 223cv", yearFrom: 2024, yearTo: null },
       ],
       RAV4: [
         { label: "2.5 Hybrid 218cv", yearFrom: 2019, yearTo: null },
