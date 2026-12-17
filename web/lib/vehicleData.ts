@@ -2496,6 +2496,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "RS 220 Trophy 1.6 Turbo 220cv", yearFrom: 2016, yearTo: 2019 },
         { label: "1.2 TCe 115cv", yearFrom: 2025, yearTo: null },
         { label: "1.6 E-Tech Hybrid 160cv", yearFrom: 2025, yearTo: null },
+        { label: "1.2 TCe ECO-G 120cv GPL", yearFrom: 2026, yearTo: null },
       ],
       Symbioz: [
         { label: "Mild Hybrid 1.2 140cv", yearFrom: 2024, yearTo: null },
@@ -2586,7 +2587,9 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "Elettrica e-Mii 83cv", yearFrom: 2019, yearTo: 2022 },
       ],
       Ibiza: [
+        { label: "1.0 MPI 80cv", yearFrom: 2017, yearTo: null },
         { label: "1.0 TSI 95cv", yearFrom: 2017, yearTo: null },
+        { label: "1.0 TSI 115cv", yearFrom: 2026, yearTo: null },
         { label: "1.5 TSI 150cv FR", yearFrom: 2017, yearTo: null },
         { label: "Cupra 1.8 TSI 192cv", yearFrom: 2015, yearTo: 2017 },
       ],
@@ -2838,6 +2841,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "C-HR": [
         { label: "1.8 Hybrid 122cv", yearFrom: 2016, yearTo: null },
         { label: "2.0 Hybrid 184cv", yearFrom: 2020, yearTo: null },
+        { label: "2.0 Plug-in Hybrid 223cv", yearFrom: 2024, yearTo: null },
       ],
       RAV4: [
         { label: "2.5 Hybrid 218cv", yearFrom: 2019, yearTo: null },
@@ -3314,6 +3318,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "CRF1150L 1131cc 119cv", yearFrom: 2027, yearTo: null },
       ],
       CB500F: [{ label: "471cc 47cv", yearFrom: 2013, yearTo: null }],
+      Transalp: [{ label: "755cc 92cv", yearFrom: 2023, yearTo: null }],
       Hornet: [
         { label: "755cc 92cv", yearFrom: 2023, yearTo: null },
         { label: "CB600F 599cc 102cv", yearFrom: 2007, yearTo: 2013 },
@@ -3350,6 +3355,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       KX327X: [{ label: "327cc 2T", yearFrom: 2027, yearTo: null }],
       Z650: [{ label: "649cc 68cv", yearFrom: 2017, yearTo: null }],
       Z900: [{ label: "948cc 125cv", yearFrom: 2017, yearTo: null }],
+      "Z900RS": [
+        { label: "948cc 111cv", yearFrom: 2018, yearTo: 2025 },
+        { label: "948cc 116cv", yearFrom: 2026, yearTo: null },
+      ],
       "Z H2": [{ label: "998cc Turbo 200cv", yearFrom: 2020, yearTo: null }],
       "Versys 650": [{ label: "649cc 68cv", yearFrom: 2015, yearTo: null }],
       "Versys 1000": [{ label: "1043cc 120cv", yearFrom: 2019, yearTo: null }],
@@ -3373,6 +3382,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "990 Duke": [{ label: "947cc 123cv", yearFrom: 2024, yearTo: null }],
       "Adventure 390": [{ label: "373cc 44cv", yearFrom: 2020, yearTo: null }],
       "Adventure 1290": [{ label: "1301cc 160cv", yearFrom: 2021, yearTo: null }],
+      "890 Adventure": [{ label: "889cc 105cv", yearFrom: 2021, yearTo: null }],
     },
     "Moto Guzzi": {
       V7: [
@@ -3442,6 +3452,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       SV650: [{ label: "645cc 75cv", yearFrom: 2016, yearTo: null }],
       "SV-7GX": [{ label: "645cc 73cv", yearFrom: 2027, yearTo: null }],
       "V-Strom 650": [{ label: "645cc 71cv", yearFrom: 2017, yearTo: null }],
+      "V-Strom 800DE": [{ label: "776cc 84cv", yearFrom: 2023, yearTo: null }],
       Hayabusa: [
         { label: "1340cc 190cv", yearFrom: 2021, yearTo: null },
         { label: "1299cc 197cv", yearFrom: 2008, yearTo: 2020 },
@@ -3474,6 +3485,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       ],
       "Speed 400": [{ label: "398cc 40cv", yearFrom: 2024, yearTo: null }],
       "Scrambler 400 X": [{ label: "398cc 40cv", yearFrom: 2024, yearTo: null }],
+      "Scrambler 1200": [{ label: "1200cc 90cv", yearFrom: 2019, yearTo: null }],
     },
     Vespa: {
       Primavera: [
