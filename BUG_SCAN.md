@@ -1,22 +1,26 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-16 (UTC), eseguita alle 01:17
+Data scan: 2026-12-17 (UTC), eseguita alle 01:18
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 15/12 `main` ha un solo cambiamento nuovo: la PR #156 (`a236e96`, unita con `a0d2be1`), che aggiunge solo dati di
-catalogo in `web/lib/vehicleData.ts` (+14 -3): modelli CFMoto "800MT" e Triumph "Tiger Sport 660" negli elenchi moto; motorizzazioni
-Alfa Romeo Giulia "2.0 Turbo Veloce 280cv" e Stelvio "2.0 Turbo Q4 Veloce 280cv", Suzuki Swift "Sport 1.6 136cv" (2012-2017),
-CFMoto "800MT", Triumph "Tiger Sport 660" e una seconda motorizzazione 2026 per "Trident 660". Nessun altro file sotto `web/` o
-`supabase/` e' cambiato (verificato con `git diff`), quindi le route di `web/app/api/agent/*` e il resto del codice restano quelli
-verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la revisione si
-e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: i nuovi modelli sono raggiungibili dal menu (`vehicleData.ts:100` e `:283`); ogni chiave compare una sola volta in
-`ENGINE_DATA`; gli anni sono coerenti (inizio non successivo alla fine, nessun anno oltre il 2026); "Trident 660" chiude la 81cv al
-2025 e apre la 95cv dal 2026 senza sovrapposizioni. "800MT" esisteva gia' in `web/lib/engineExtensions.ts`: vedi M53.
+Dallo scan del 16/12 `main` ha due cambiamenti nuovi, entrambi solo dati di catalogo in `web/lib/vehicleData.ts` (+12):
+- PR #157 (`5ec5c44`, unita con `6a10023`): motorizzazioni Renault Clio "1.2 TCe ECO-G 120cv GPL" (dal 2026), Seat Ibiza
+  "1.0 MPI 80cv" (dal 2017) e "1.0 TSI 115cv" (dal 2026), Toyota C-HR "2.0 Plug-in Hybrid 223cv" (dal 2024).
+- PR #158 (`049e05b`, unita con `a652021`): motorizzazioni Honda "Transalp", Kawasaki "Z900RS" (111cv 2018-2025, 116cv dal 2026),
+  KTM "890 Adventure", Suzuki "V-Strom 800DE", Triumph "Scrambler 1200".
+Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff`), quindi le route di `web/app/api/agent/*` e il
+resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i
+sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
+Controlli fatti: tutti i modelli toccati sono raggiungibili dal menu (Clio, Ibiza, C-HR negli elenchi base; Transalp, 890 Adventure,
+Scrambler 1200 in `vehicleData.ts`; Z900RS e V-Strom 800DE in `web/lib/catalogueSweep.ts`); ogni chiave compare una sola volta in
+`ENGINE_DATA`; gli anni sono coerenti (nessun inizio successivo alla fine, nessun anno oltre il 2026); "Z900RS" chiude la 111cv al
+2025 e apre la 116cv dal 2026 senza sovrapposizioni. Transalp, 890 Adventure, V-Strom 800DE e Scrambler 1200 erano gia' in
+`web/lib/engineExtensions.ts` con etichette identiche: `getEngineVariants` scarta i doppioni, quindi il menu mostra una voce sola
+(ridondanza innocua, vedi "Rilievi esaminati").
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema nuovo (minore, M53). I rilievi M1-M52 restano aperti come descritti.
+Nessun problema nuovo trovato oggi. I rilievi M1-M53 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -478,6 +482,11 @@ Non assegnato: l'arretrato blocca i nuovi task; la scelta del dato corretto (91 
 - `web/app/(dashboard)/veicoli/[id]/page.tsx:77-84`: il testo di ricerca predefinito non uniforma gli spazi; l'effetto si
   risolve lato server con la PR #96.
 - `GlobalSearch.tsx:44-46` e `:31`: invariati rispetto allo scan del 10/10 (vedi U16).
+
+- PR #158: Honda "Transalp" (`web/lib/vehicleData.ts:3321`), KTM "890 Adventure" (`:3385`), Suzuki "V-Strom 800DE" (`:3455`) e
+  Triumph "Scrambler 1200" (`:3488`) hanno ora la stessa etichetta sia in `ENGINE_DATA` sia in `web/lib/engineExtensions.ts`
+  (`:878`, `:910`, `:891`, `:925`). Le etichette coincidono e `getEngineVariants` scarta i doppioni, quindi il menu mostra una
+  sola voce: ridondanza innocua, toglierla sarebbe riordino.
 
 - PR #114: le versioni della S3 compaiono ora sia sotto il modello "S3" sia sotto "A3" ("2.0 TFSI S3 ...", gia' presenti), e lo
   stesso vale per "SQ5"/"Q5" e "SQ8"/"Q8": la stessa auto puo' essere salvata con due nomi di modello, come gia' accadeva per
