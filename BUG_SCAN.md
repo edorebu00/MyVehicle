@@ -1,22 +1,20 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-17 (UTC), eseguita alle 01:18
+Data scan: 2026-12-18 (UTC), eseguita alle 01:18
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 16/12 `main` ha due cambiamenti nuovi, entrambi solo dati di catalogo in `web/lib/vehicleData.ts` (+12):
-- PR #157 (`5ec5c44`, unita con `6a10023`): motorizzazioni Renault Clio "1.2 TCe ECO-G 120cv GPL" (dal 2026), Seat Ibiza
-  "1.0 MPI 80cv" (dal 2017) e "1.0 TSI 115cv" (dal 2026), Toyota C-HR "2.0 Plug-in Hybrid 223cv" (dal 2024).
-- PR #158 (`049e05b`, unita con `a652021`): motorizzazioni Honda "Transalp", Kawasaki "Z900RS" (111cv 2018-2025, 116cv dal 2026),
-  KTM "890 Adventure", Suzuki "V-Strom 800DE", Triumph "Scrambler 1200".
-Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff`), quindi le route di `web/app/api/agent/*` e il
-resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i
-sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: tutti i modelli toccati sono raggiungibili dal menu (Clio, Ibiza, C-HR negli elenchi base; Transalp, 890 Adventure,
-Scrambler 1200 in `vehicleData.ts`; Z900RS e V-Strom 800DE in `web/lib/catalogueSweep.ts`); ogni chiave compare una sola volta in
-`ENGINE_DATA`; gli anni sono coerenti (nessun inizio successivo alla fine, nessun anno oltre il 2026); "Z900RS" chiude la 111cv al
-2025 e apre la 116cv dal 2026 senza sovrapposizioni. Transalp, 890 Adventure, V-Strom 800DE e Scrambler 1200 erano gia' in
-`web/lib/engineExtensions.ts` con etichette identiche: `getEngineVariants` scarta i doppioni, quindi il menu mostra una voce sola
-(ridondanza innocua, vedi "Rilievi esaminati").
+Dallo scan del 17/12 `main` ha un solo cambiamento nuovo, solo dati di catalogo in `web/lib/vehicleData.ts` (+4):
+- PR #159 (`dae8a19`, unita con `529da84`): motorizzazioni Alfa Romeo "33 Stradale" (3.0 V6 Biturbo 620cv, dal 2024),
+  Audi RS6 "Avant GT 4.0 V8 Twin Turbo 630cv" (2024-2024), Ford Mustang "5.0 V8 Dark Horse 453cv" (dal 2024),
+  Mercedes "AMG GT" "GT 63 S E Performance 4.0 V8 Turbo Hybrid 816cv" (dal 2025).
+Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff a652021 529da84`), quindi le route di
+`web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta
+la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
+Controlli fatti: tutti i modelli toccati sono raggiungibili dal menu ("33 Stradale" nell'elenco esteso Alfa Romeo di
+`vehicleData.ts:140`; RS6, Mustang e "AMG GT" negli elenchi base); la chiave "33 Stradale" compare una sola volta in `ENGINE_DATA`
+e non esiste in `web/lib/engineExtensions.ts`; gli anni sono coerenti (nessun inizio successivo alla fine, nessun anno oltre il 2026);
+le nuove etichette non duplicano voci gia' presenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
+Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
