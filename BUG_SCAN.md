@@ -15,7 +15,6 @@ e non esiste in `web/lib/engineExtensions.ts`; gli anni sono coerenti (nessun in
 le nuove etichette non duplicano voci gia' presenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
-Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
 Nessun problema nuovo trovato oggi. I rilievi M1-M53 restano aperti come descritti.
