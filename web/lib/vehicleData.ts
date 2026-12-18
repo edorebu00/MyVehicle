@@ -841,6 +841,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "3.2 V6 240cv", yearFrom: 2003, yearTo: 2005 },
       ],
       "8C Competizione": [{ label: "4.7 V8 450cv", yearFrom: 2007, yearTo: 2010 }],
+      "33 Stradale": [{ label: "3.0 V6 Biturbo 620cv", yearFrom: 2024, yearTo: null }],
     },
     Alpine: {
       A110: [
@@ -975,6 +976,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "Avant 4.2 V8 Twin Turbo 580cv", yearFrom: 2013, yearTo: 2018 },
         { label: "Avant 4.0 V8 Twin Turbo 600cv", yearFrom: 2019, yearTo: null },
         { label: "Avant Performance 4.0 V8 Twin Turbo 630cv", yearFrom: 2022, yearTo: null },
+        { label: "Avant GT 4.0 V8 Twin Turbo 630cv", yearFrom: 2024, yearTo: 2024 },
       ],
       RS7: [
         { label: "4.0 V8 Twin Turbo 560cv", yearFrom: 2013, yearTo: 2018 },
@@ -1574,6 +1576,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Mustang: [
         { label: "2.3 EcoBoost 290cv", yearFrom: 2015, yearTo: null },
         { label: "5.0 V8 GT 450cv", yearFrom: 2015, yearTo: null },
+        { label: "5.0 V8 Dark Horse 453cv", yearFrom: 2024, yearTo: null },
       ],
       "Mustang Mach-E": [
         { label: "Standard Range Elettrica 75.7 kWh 269cv", yearFrom: 2021, yearTo: null },
@@ -2066,6 +2069,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "GT 43 2.0 Turbo Hybrid 422cv", yearFrom: 2024, yearTo: null },
         { label: "GT 55 4MATIC+ 4.0 V8 476cv", yearFrom: 2023, yearTo: null },
         { label: "GT 63 4MATIC+ 4.0 V8 585cv", yearFrom: 2023, yearTo: null },
+        { label: "GT 63 S E Performance 4.0 V8 Turbo Hybrid 816cv", yearFrom: 2025, yearTo: null },
       ],
       EQV: [{ label: "Elettrica 204cv", yearFrom: 2020, yearTo: null }],
       "Classe A": [
