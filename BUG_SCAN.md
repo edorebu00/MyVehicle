@@ -1,23 +1,24 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-18 (UTC), eseguita alle 01:18
+Data scan: 2026-12-19 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 17/12 `main` ha un solo cambiamento nuovo, solo dati di catalogo in `web/lib/vehicleData.ts` (+4):
-- PR #159 (`dae8a19`, unita con `529da84`): motorizzazioni Alfa Romeo "33 Stradale" (3.0 V6 Biturbo 620cv, dal 2024),
-  Audi RS6 "Avant GT 4.0 V8 Twin Turbo 630cv" (2024-2024), Ford Mustang "5.0 V8 Dark Horse 453cv" (dal 2024),
-  Mercedes "AMG GT" "GT 63 S E Performance 4.0 V8 Turbo Hybrid 816cv" (dal 2025).
-Nessun altro file sotto `web/` o `supabase/` e' cambiato (verificato con `git diff a652021 529da84`), quindi le route di
-`web/app/api/agent/*` e il resto del codice restano quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta
-la revisione completa con i sotto-agenti, e la revisione si e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: tutti i modelli toccati sono raggiungibili dal menu ("33 Stradale" nell'elenco esteso Alfa Romeo di
-`vehicleData.ts:140`; RS6, Mustang e "AMG GT" negli elenchi base); la chiave "33 Stradale" compare una sola volta in `ENGINE_DATA`
-e non esiste in `web/lib/engineExtensions.ts`; gli anni sono coerenti (nessun inizio successivo alla fine, nessun anno oltre il 2026);
-le nuove etichette non duplicano voci gia' presenti.
+Dallo scan del 18/12 `main` ha un solo cambiamento nuovo, solo dati di catalogo (verificato con `git diff 529da84 a49887b`):
+- PR #160 (`0b5b998`, unita con `a49887b`): in `web/lib/vehicleData.ts` (+7/-1) Ferrari "296 GTB" riceve la seconda motorizzazione
+  "Challenge Stradale 3.0 V6 Turbo 670cv" (dal 2026); BMW moto riceve "M 1000 RS" (999cc 218cv, dal 2026), "F 450 GS" (420cc 48cv,
+  dal 2025) e "F 450 R" (420cc 48cv, dal 2026); in `web/lib/catalogueSweep.ts:249` i modelli "F 450 GS", "F 450 R" e "M 1000 RS"
+  entrano nell'elenco BMW moto.
+Nessun altro file sotto `web/` o `supabase/` e' cambiato, quindi le route di `web/app/api/agent/*` e il resto del codice restano
+quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la
+revisione si e' concentrata sulle righe cambiate, verificate di persona.
+Controlli fatti: i tre nuovi modelli BMW sono raggiungibili dal menu (`getModels` unisce `CATALOGUE_SWEEP`, `vehicleData.ts:297-302`)
+e compaiono una sola volta sia in `ENGINE_DATA` sia nell'elenco di `catalogueSweep.ts`; nessuno dei quattro nomi esiste in
+`web/lib/engineExtensions.ts`; gli anni sono coerenti (nessun inizio oltre il 2026, nessuna fine prima dell'inizio); la chiave
+"296 GTB" resta unica in `ENGINE_DATA`.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Nessun problema nuovo trovato oggi. I rilievi M1-M53 restano aperti come descritti.
+Un solo rilievo nuovo, minore e di solo catalogo (M54). I rilievi M1-M53 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -465,6 +466,13 @@ diversi, e veicoli uguali possono essere salvati con due etichette diverse.
 Proposta: tenere una sola voce (quella di `ENGINE_DATA` oppure quella delle estensioni, uniformando potenza e anno) e togliere l'altra.
 Non assegnato: l'arretrato blocca i nuovi task; la scelta del dato corretto (91 o 95 cv, 2021 o 2022) e' di catalogo.
 
+### M54 — Catalogo: la "296 Challenge Stradale" e' una motorizzazione del modello "296 GTB" (PR #160)
+File: `web/lib/vehicleData.ts:495-498`
+In pratica, come in M48: chi registra una 296 Challenge Stradale deve scegliere il modello "296 GTB" e poi la motorizzazione
+"Challenge Stradale 3.0 V6 Turbo 670cv" (non ibrida, accanto alla ibrida 830cv); non esiste un modello a se' nel menu. Se la
+versione vada sotto "296 GTB" o sia un modello proprio, e la potenza 670cv, sono dati di catalogo da confermare (U51).
+Proposta: confermare i dati; se e' un modello a se', spostare la voce sotto una chiave dedicata aggiunta anche all'elenco Ferrari.
+
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
   catalogo recenti (#99-#104) modificano direttamente `ENGINE_DATA`. Nessun effetto per l'utente; spostare i dati sarebbe
@@ -557,6 +565,7 @@ Non assegnato: l'arretrato blocca i nuovi task; la scelta del dato corretto (91 
 - U48 — Volkswagen ID. Tiguan: tutte le versioni partono dal 2027 (M49); stessa scelta di U39.
 - U49 — Kawasaki ZX-6R: scegliere un solo nome di modello e confermare le potenze 2013-2025 e dal 2026 (M50).
 - U50 — Honda CBR500R Four, Kawasaki KLE650, Suzuki SV-7GX: decidere se tenere ora le voci con anno di inizio 2027 (M51).
+- U51 — Ferrari 296 Challenge Stradale: confermare se e' un modello a se' o una versione della "296 GTB" e la potenza 670cv (M54).
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
