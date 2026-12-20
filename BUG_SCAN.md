@@ -1,24 +1,15 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-19 (UTC), eseguita alle 01:20
+Data scan: 2026-12-20 (UTC), eseguita alle 01:19
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 18/12 `main` ha un solo cambiamento nuovo, solo dati di catalogo (verificato con `git diff 529da84 a49887b`):
-- PR #160 (`0b5b998`, unita con `a49887b`): in `web/lib/vehicleData.ts` (+7/-1) Ferrari "296 GTB" riceve la seconda motorizzazione
-  "Challenge Stradale 3.0 V6 Turbo 670cv" (dal 2026); BMW moto riceve "M 1000 RS" (999cc 218cv, dal 2026), "F 450 GS" (420cc 48cv,
-  dal 2025) e "F 450 R" (420cc 48cv, dal 2026); in `web/lib/catalogueSweep.ts:249` i modelli "F 450 GS", "F 450 R" e "M 1000 RS"
-  entrano nell'elenco BMW moto.
-Nessun altro file sotto `web/` o `supabase/` e' cambiato, quindi le route di `web/app/api/agent/*` e il resto del codice restano
-quelli verificati negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti, e la
-revisione si e' concentrata sulle righe cambiate, verificate di persona.
-Controlli fatti: i tre nuovi modelli BMW sono raggiungibili dal menu (`getModels` unisce `CATALOGUE_SWEEP`, `vehicleData.ts:297-302`)
-e compaiono una sola volta sia in `ENGINE_DATA` sia nell'elenco di `catalogueSweep.ts`; nessuno dei quattro nomi esiste in
-`web/lib/engineExtensions.ts`; gli anni sono coerenti (nessun inizio oltre il 2026, nessuna fine prima dell'inizio); la chiave
-"296 GTB" resta unica in `ENGINE_DATA`.
+Dallo scan del 19/12 `main` non ha cambiamenti: e' ancora a `a49887b` (PR #160), verificato con `git log origin/main` e
+`git diff a49887b origin/main` (vuoto). Nessun file sotto `web/` o `supabase/` e' cambiato, quindi il codice resta quello
+verificato negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un solo rilievo nuovo, minore e di solo catalogo (M54). I rilievi M1-M53 restano aperti come descritti.
+Nessun problema nuovo trovato. I rilievi M1-M54 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 

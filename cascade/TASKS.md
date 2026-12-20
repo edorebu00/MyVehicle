@@ -1,3 +1,3 @@
-Data (UTC): 2026-12-19
+Data (UTC): 2026-12-20
 Nessun task.
-Motivo: le PR aperte dei lavoratori (#98, #96, #91) sono 3, quindi per la regola sull'arretrato non vengono creati nuovi task. Lo scan di oggi ha trovato solo un rilievo minore di catalogo (M54, dati da confermare, PR #160), vedi BUG_SCAN.md.
+Motivo: le PR aperte dei lavoratori (#98, #96, #91) sono 3, quindi per la regola sull'arretrato non vengono creati nuovi task. Main non e' cambiato dallo scan del 19/12; nessun problema nuovo, vedi BUG_SCAN.md.
