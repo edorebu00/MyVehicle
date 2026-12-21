@@ -1,15 +1,16 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-20 (UTC), eseguita alle 01:19
+Data scan: 2026-12-21 (UTC), eseguita alle 01:25
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 19/12 `main` non ha cambiamenti: e' ancora a `a49887b` (PR #160), verificato con `git log origin/main` e
-`git diff a49887b origin/main` (vuoto). Nessun file sotto `web/` o `supabase/` e' cambiato, quindi il codice resta quello
-verificato negli scan precedenti; per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
+Dallo scan del 20/12 `main` e' passato da `a49887b` a `e82b943` (PR #161). `git diff a49887b origin/main` tocca solo
+`web/lib/vehicleData.ts` (13 righe aggiunte, 4 tolte: dati di catalogo moto); nessun altro file sotto `web/` o `supabase/` e'
+cambiato. Il diff e' stato letto per intero di persona; il resto del codice resta quello verificato negli scan precedenti, per
+questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Nessun problema nuovo trovato. I rilievi M1-M54 restano aperti come descritti.
+Un problema minore nuovo (M55, dati di catalogo della PR #161). I rilievi M1-M54 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -463,6 +464,16 @@ In pratica, come in M48: chi registra una 296 Challenge Stradale deve scegliere 
 "Challenge Stradale 3.0 V6 Turbo 670cv" (non ibrida, accanto alla ibrida 830cv); non esiste un modello a se' nel menu. Se la
 versione vada sotto "296 GTB" o sia un modello proprio, e la potenza 670cv, sono dati di catalogo da confermare (U51).
 Proposta: confermare i dati; se e' un modello a se', spostare la voce sotto una chiave dedicata aggiunta anche all'elenco Ferrari.
+
+### M55 — Catalogo: quattro motorizzazioni della PR #161 iniziano nel 2027, oltre l'anno corrente
+File: `web/lib/vehicleData.ts:3254` (Benelli "Tornado Naked 125", "125cc 15cv"), `:3307` (Ducati "Streetfighter V4", "SP 1103cc 214cv"),
+`:3393` (KTM "Duke 790", "799cc 95cv") e `:3444` (Royal Enfield "Himalayan 750", "743cc 55cv"), tutte con `yearFrom: 2027` e
+`yearTo: null`; modelli alle righe 224 e 281; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M36/M51, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi
+scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per Tornado Naked 125 e Himalayan 750 e' l'unica
+motorizzazione del modello, quindi i due modelli si possono salvare solo con un anno in cui non esistevano.
+Proposta: stessa decisione di U39/U48 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
