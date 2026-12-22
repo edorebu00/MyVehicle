@@ -1,16 +1,18 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-21 (UTC), eseguita alle 01:25
+Data scan: 2026-12-22 (UTC), eseguita alle 01:22
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 20/12 `main` e' passato da `a49887b` a `e82b943` (PR #161). `git diff a49887b origin/main` tocca solo
-`web/lib/vehicleData.ts` (13 righe aggiunte, 4 tolte: dati di catalogo moto); nessun altro file sotto `web/` o `supabase/` e'
+Dallo scan del 21/12 `main` e' passato da `e82b943` a `396f47e` (PR #162). `git diff e82b943 origin/main` tocca solo
+`web/lib/vehicleData.ts` (7 righe aggiunte, 1 tolta: dati di catalogo auto e moto); nessun altro file sotto `web/` o `supabase/` e'
 cambiato. Il diff e' stato letto per intero di persona; il resto del codice resta quello verificato negli scan precedenti, per
 questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema minore nuovo (M55, dati di catalogo della PR #161). I rilievi M1-M54 restano aperti come descritti.
+Un problema minore nuovo (M56, dati di catalogo della PR #162). I rilievi M1-M55 restano aperti come descritti.
+Le altre due aggiunte della PR #162 (BMW M3 "Touring CS", Mercedes-Benz "AMG GT 4-Door", modello gia' presente in
+`web/lib/catalogueSweep.ts:70`) sono coerenti con il catalogo e con l'anno corrente.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -473,6 +475,15 @@ In pratica: come in M36/M51, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e i
 scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per Tornado Naked 125 e Himalayan 750 e' l'unica
 motorizzazione del modello, quindi i due modelli si possono salvare solo con un anno in cui non esistevano.
 Proposta: stessa decisione di U39/U48 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+
+### M56 — Catalogo: la motorizzazione Ducati "Desmo450 SM" della PR #162 inizia nel 2027, oltre l'anno corrente
+File: `web/lib/vehicleData.ts:3306` (`"Desmo450 SM": [{ label: "450cc 63,5cv", yearFrom: 2027, yearTo: null }]`); modello aggiunto
+alla riga 227; codice che la usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M55, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi il menu
+degli anni offre solo il 2026. E' l'unica motorizzazione del modello, quindi la moto si puo' salvare solo con un anno in cui non
+esisteva. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime).
+Proposta: stessa decisione di U39/U48/M55 (togliere per ora la voce 2027 o lasciarla, visto che il 2027 e' a pochi giorni).
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
