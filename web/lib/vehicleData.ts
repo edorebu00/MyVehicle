@@ -224,7 +224,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Benelli: ["180S", "302R", "502 C", "Imperiale 400", "TRK 702", "Tornado Naked 125"],
     Beta: ["Alp 200", "RR 300", "Urban"],
     BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "K 100", "K 1600 GT", "M 1000 RR", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "S 1000 R", "S 1000 XR"],
-    Ducati: ["748", "851", "916", "996", "999", "DesertX", "Desmosedici RR", "Monster SP", "Multistrada V4", "Multistrada V4 RS", "SuperSport", "XDiavel"],
+    Ducati: ["748", "851", "916", "996", "999", "DesertX", "Desmo450 SM", "Desmosedici RR", "Monster SP", "Multistrada V4", "Multistrada V4 RS", "SuperSport", "XDiavel"],
     "Harley-Davidson": [
       "Breakout",
       "Electra Glide",
@@ -1093,6 +1093,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "Competition 3.0 Turbo 510cv", yearFrom: 2021, yearTo: null },
         { label: "Touring Competition 3.0 Turbo 510cv", yearFrom: 2022, yearTo: null },
         { label: "CS 3.0 Turbo 550cv", yearFrom: 2023, yearTo: 2024 },
+        { label: "Touring CS 3.0 Turbo 550cv", yearFrom: 2025, yearTo: null },
       ],
       M4: [
         { label: "3.0 Turbo 431cv", yearFrom: 2014, yearTo: 2020 },
@@ -2073,6 +2074,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "GT 55 4MATIC+ 4.0 V8 476cv", yearFrom: 2023, yearTo: null },
         { label: "GT 63 4MATIC+ 4.0 V8 585cv", yearFrom: 2023, yearTo: null },
         { label: "GT 63 S E Performance 4.0 V8 Turbo Hybrid 816cv", yearFrom: 2025, yearTo: null },
+      ],
+      "AMG GT 4-Door": [
+        { label: "GT 55 4MATIC+ Elettrica 816cv", yearFrom: 2026, yearTo: null },
+        { label: "GT 63 4MATIC+ Elettrica 1169cv", yearFrom: 2026, yearTo: null },
       ],
       EQV: [{ label: "Elettrica 204cv", yearFrom: 2020, yearTo: null }],
       "Classe A": [
@@ -3298,6 +3303,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Scrambler: [{ label: "803cc 73cv", yearFrom: 2015, yearTo: null }],
       DesertX: [{ label: "V2 890cc 110cv", yearFrom: 2026, yearTo: null }],
       "DesertX Rally": [{ label: "890cc 110cv", yearFrom: 2026, yearTo: null }],
+      "Desmo450 SM": [{ label: "450cc 63,5cv", yearFrom: 2027, yearTo: null }],
       Diavel: [
         { label: "1158cc 168cv V4", yearFrom: 2023, yearTo: null },
         { label: "1262cc 159cv", yearFrom: 2019, yearTo: 2022 },
