@@ -1,18 +1,18 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-22 (UTC), eseguita alle 01:22
+Data scan: 2026-12-23 (UTC), eseguita alle 01:19
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 21/12 `main` e' passato da `e82b943` a `396f47e` (PR #162). `git diff e82b943 origin/main` tocca solo
-`web/lib/vehicleData.ts` (7 righe aggiunte, 1 tolta: dati di catalogo auto e moto); nessun altro file sotto `web/` o `supabase/` e'
-cambiato. Il diff e' stato letto per intero di persona; il resto del codice resta quello verificato negli scan precedenti, per
-questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
+Dallo scan del 22/12 `main` e' passato da `396f47e` a `06e841c` (PR #163). `git diff 396f47e origin/main` tocca solo
+`web/lib/vehicleData.ts` (4 righe aggiunte: motorizzazioni di catalogo Abarth "Ritmo 130 TC", Lancia Ypsilon "1.2 Turbo 100cv",
+Peugeot "205 T16", Renault "5 Turbo"); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero
+di persona: i quattro modelli sono gia' elencati in `web/lib/catalogueSweep.ts` (righe 13, 78, 83) o in `VEHICLE_DATA` (Ypsilon), e
+gli anni (1980-2026) non superano l'anno corrente. Il resto del codice resta quello verificato negli scan precedenti, per questo
+oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema minore nuovo (M56, dati di catalogo della PR #162). I rilievi M1-M55 restano aperti come descritti.
-Le altre due aggiunte della PR #162 (BMW M3 "Touring CS", Mercedes-Benz "AMG GT 4-Door", modello gia' presente in
-`web/lib/catalogueSweep.ts:70`) sono coerenti con il catalogo e con l'anno corrente.
+Nessun problema nuovo trovato oggi. I rilievi M1-M56 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
