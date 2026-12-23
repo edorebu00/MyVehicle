@@ -738,6 +738,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.4 T-Jet 155cv", yearFrom: 2010, yearTo: 2012 },
         { label: "1.4 T-Jet 165cv", yearFrom: 2010, yearTo: 2012 },
       ],
+      "Ritmo 130 TC": [{ label: "2.0 130cv", yearFrom: 1983, yearTo: 1987 }],
       "600e": [
         { label: "Turismo Elettrica 240cv", yearFrom: 2024, yearTo: null },
         { label: "Scorpionissima Elettrica 280cv", yearFrom: 2024, yearTo: 2025 },
@@ -1888,6 +1889,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "0.9 TwinAir 85cv", yearFrom: 2011, yearTo: 2021 },
         { label: "1.0 Hybrid 70cv", yearFrom: 2021, yearTo: 2024 },
         { label: "1.2 Hybrid 100cv", yearFrom: 2024, yearTo: null },
+        { label: "1.2 Turbo 100cv", yearFrom: 2026, yearTo: null },
         { label: "Elettrica 156cv", yearFrom: 2024, yearTo: null },
         { label: "HF Elettrica 280cv", yearFrom: 2025, yearTo: null },
       ],
@@ -2351,6 +2353,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.1 50cv", yearFrom: 1983, yearTo: 1998 },
         { label: "GTI 1.9 130cv", yearFrom: 1986, yearTo: 1994 },
       ],
+      "205 T16": [{ label: "1.8 Turbo 16v 200cv", yearFrom: 1984, yearTo: 1985 }],
       "206": [
         { label: "1.4 75cv", yearFrom: 1998, yearTo: 2012 },
         { label: "2.0 HDi 90cv", yearFrom: 1998, yearTo: 2012 },
@@ -2579,6 +2582,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "E-Tech Elettrica 52 kWh 150cv", yearFrom: 2024, yearTo: null },
       ],
       R19: [{ label: "1.7 95cv", yearFrom: 1988, yearTo: 1996 }],
+      "5 Turbo": [{ label: "1.4 Turbo 160cv", yearFrom: 1980, yearTo: 1986 }],
       "5 Turbo 3E": [{ label: "Turbo 3E Elettrica 555cv", yearFrom: 2027, yearTo: null }],
       "R5 E-Tech": [
         { label: "Elettrica 40 kWh 120cv", yearFrom: 2024, yearTo: null },
