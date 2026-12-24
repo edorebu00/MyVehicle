@@ -2338,6 +2338,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "306": [
         { label: "1.8 16v 101cv", yearFrom: 1993, yearTo: 2002 },
         { label: "2.0 HDi 90cv", yearFrom: 1998, yearTo: 2002 },
+        { label: "GTI-6 2.0 16v 167cv", yearFrom: 1996, yearTo: 2001 },
       ],
       "406": [
         { label: "2.0 16v 135cv", yearFrom: 1995, yearTo: 2004 },
@@ -2347,7 +2348,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.6 THP 156cv", yearFrom: 2010, yearTo: 2015 },
         { label: "1.6 THP R 270cv", yearFrom: 2014, yearTo: 2015 },
       ],
-      "106": [{ label: "1.1i 60cv", yearFrom: 1991, yearTo: 2003 }],
+      "106": [
+        { label: "1.1i 60cv", yearFrom: 1991, yearTo: 2003 },
+        { label: "GTI 1.6 16v 120cv", yearFrom: 1996, yearTo: 2003 },
+      ],
       "107": [{ label: "1.0 68cv", yearFrom: 2005, yearTo: 2014 }],
       "205": [
         { label: "1.1 50cv", yearFrom: 1983, yearTo: 1998 },
@@ -2577,6 +2581,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       R4: [{ label: "1.1 34cv", yearFrom: 1961, yearTo: 1992 }],
       R5: [
         { label: "1.4 Turbo 115cv", yearFrom: 1972, yearTo: 1996 },
+        { label: "GT Turbo 1.4 115cv", yearFrom: 1985, yearTo: 1987 },
+        { label: "GT Turbo 1.4 120cv", yearFrom: 1987, yearTo: 1991 },
         { label: "E-Tech Elettrica 40 kWh 95cv", yearFrom: 2024, yearTo: null },
         { label: "E-Tech Elettrica 40 kWh 120cv", yearFrom: 2024, yearTo: null },
         { label: "E-Tech Elettrica 52 kWh 150cv", yearFrom: 2024, yearTo: null },
@@ -2885,6 +2891,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "GTI 2.0 TSI 207cv", yearFrom: 2018, yearTo: null },
       ],
       Golf: [
+        { label: "1.6 GTI 110cv", yearFrom: 1976, yearTo: 1982 },
+        { label: "1.8 GTI 112cv", yearFrom: 1982, yearTo: 1983 },
         { label: "1.0 TSI 110cv", yearFrom: 2016, yearTo: null },
         { label: "1.5 TSI 130cv", yearFrom: 2017, yearTo: null },
         { label: "1.6 TDI 105cv", yearFrom: 2012, yearTo: 2019 },
