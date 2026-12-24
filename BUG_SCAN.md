@@ -1,13 +1,13 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-23 (UTC), eseguita alle 01:19
+Data scan: 2026-12-24 (UTC), eseguita alle 01:19
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 22/12 `main` e' passato da `396f47e` a `06e841c` (PR #163). `git diff 396f47e origin/main` tocca solo
-`web/lib/vehicleData.ts` (4 righe aggiunte: motorizzazioni di catalogo Abarth "Ritmo 130 TC", Lancia Ypsilon "1.2 Turbo 100cv",
-Peugeot "205 T16", Renault "5 Turbo"); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero
-di persona: i quattro modelli sono gia' elencati in `web/lib/catalogueSweep.ts` (righe 13, 78, 83) o in `VEHICLE_DATA` (Ypsilon), e
-gli anni (1980-2026) non superano l'anno corrente. Il resto del codice resta quello verificato negli scan precedenti, per questo
-oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
+Dallo scan del 23/12 `main` e' passato da `06e841c` a `fb83f6d` (PR #164). `git diff 06e841c origin/main` tocca solo
+`web/lib/vehicleData.ts` (9 righe aggiunte nei dati `ENGINE_DATA`: Peugeot 106 "GTI 1.6 16v 120cv", Peugeot 306 "GTI-6 2.0 16v 167cv",
+Renault R5 "GT Turbo 1.4 115cv/120cv", Volkswagen Golf "1.6 GTI 110cv" e "1.8 GTI 112cv"); nessun altro file sotto `web/` o `supabase/`
+e' cambiato. Il diff e' stato letto per intero di persona: i modelli esistevano gia' in `ENGINE_DATA`, le sigle sono nuove e non
+duplicate (in ogni caso `getEngineVariants` scarta i doppioni per sigla) e gli anni (1976-2003) hanno `yearFrom <= yearTo`.
+Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
