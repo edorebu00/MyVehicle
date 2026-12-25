@@ -1616,6 +1616,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.0 VTEC Turbo 126cv", yearFrom: 2017, yearTo: 2022 },
         { label: "1.5 VTEC Turbo 182cv", yearFrom: 2017, yearTo: 2022 },
         { label: "e:HEV 2.0 Hybrid 184cv", yearFrom: 2022, yearTo: null },
+        { label: "Type R 2.0 16v 201cv", yearFrom: 2007, yearTo: 2010 },
+        { label: "Type R 2.0 Turbo 310cv", yearFrom: 2015, yearTo: 2017 },
         { label: "Type R 2.0 Turbo 320cv", yearFrom: 2017, yearTo: 2021 },
         { label: "Type R 2.0 Turbo 329cv", yearFrom: 2023, yearTo: 2026 },
       ],
@@ -2528,6 +2530,9 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Megane: [
         { label: "1.3 TCe 140cv", yearFrom: 2020, yearTo: null },
         { label: "E-Tech Elettrica 218cv", yearFrom: 2022, yearTo: null },
+        { label: "RS 2.0 Turbo 225cv", yearFrom: 2004, yearTo: 2009 },
+        { label: "RS 2.0 Turbo 250cv", yearFrom: 2009, yearTo: 2011 },
+        { label: "RS 265 Trophy 2.0 Turbo 265cv", yearFrom: 2011, yearTo: 2015 },
         { label: "RS 280 1.8 Turbo 280cv", yearFrom: 2018, yearTo: 2023 },
         { label: "RS 300 Trophy 1.8 Turbo 300cv", yearFrom: 2019, yearTo: 2023 },
       ],
