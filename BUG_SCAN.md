@@ -1,12 +1,13 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-25 (UTC), eseguita alle 01:19
+Data scan: 2026-12-26 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 24/12 `main` e' passato da `fb83f6d` a `3fb3d2b` (PR #165). `git diff fb83f6d origin/main` tocca solo
-`web/lib/vehicleData.ts` (5 righe aggiunte nei dati `ENGINE_DATA`: Honda Civic "Type R 2.0 16v 201cv" e "Type R 2.0 Turbo 310cv",
-Renault Megane "RS 2.0 Turbo 225cv", "RS 2.0 Turbo 250cv" e "RS 265 Trophy 2.0 Turbo 265cv"); nessun altro file sotto `web/` o `supabase/`
-e' cambiato. Il diff e' stato letto per intero di persona: i modelli esistevano gia' in `ENGINE_DATA`, le sigle sono nuove e non
-duplicate (in ogni caso `getEngineVariants` scarta i doppioni per sigla) e gli anni (2004-2017) hanno `yearFrom <= yearTo`.
+Dallo scan del 25/12 `main` e' passato da `3fb3d2b` a `34beafc` (PR #166). `git diff 3fb3d2b origin/main` tocca solo
+`web/lib/vehicleData.ts` (7 righe aggiunte, 1 modificata, solo dati di catalogo: modelli moto Honda "NX500" e Triumph "Daytona 660"
+in `CATALOGUE_EXTENSIONS`; motorizzazioni Cupra Formentor "VZ 2.0 TSI 4Drive 310cv/333cv", Honda CB500X e NX500, Triumph Daytona 660
+in `ENGINE_DATA`); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: ogni
+modello con motorizzazioni e' presente nel catalogo (CB500X c'era gia'), nessuna chiave e' duplicata nello stesso oggetto, le sigle
+sono nuove e gli anni hanno `yearFrom <= yearTo`.
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
