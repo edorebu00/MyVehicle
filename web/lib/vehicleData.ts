@@ -248,6 +248,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
       "Gold Wing",
       "Monkey",
       "NC750X",
+      "NX500",
       "RC30",
       "RC45",
       "Rebel 500",
@@ -280,7 +281,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Piaggio: ["1", "Ape", "Vespa 946"],
     "Royal Enfield": ["Bear 650", "Bullet 350", "Electra", "Himalayan 750", "Hunter 350", "Scram 411", "Shotgun 650", "Super Meteor 650"],
     Suzuki: ["Address 125", "Bandit", "DR-Z400", "GSX-8R", "GSX-8S", "GSX-10R", "GSX-S1000GX", "Katana", "RG500", "SV-7GX", "TL1000R", "V-Strom 1050"],
-    Triumph: ["Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Tiger Sport 660", "Trophy"],
+    Triumph: ["Daytona 660", "Daytona 675", "Rocket 3", "Scrambler 900", "Scrambler 1200", "Speed Twin", "Thruxton", "Tiger 800", "Tiger 1200", "Tiger Sport 660", "Trophy"],
     Vespa: ["946", "ET3", "GTV", "PX"],
     Yamaha: ["FZR1000", "MT-03", "MT-125", "Niken", "RD350", "TMAX", "V-Max", "WR250F", "XT600", "YZF-R3"],
   },
@@ -1302,6 +1303,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Formentor: [
         { label: "1.5 TSI 150cv", yearFrom: 2020, yearTo: null },
         { label: "2.0 TSI 190cv", yearFrom: 2020, yearTo: null },
+        { label: "VZ 2.0 TSI 4Drive 310cv", yearFrom: 2020, yearTo: 2024 },
+        { label: "VZ 2.0 TSI 4Drive 333cv", yearFrom: 2024, yearTo: null },
         { label: "2.5 TSI VZ5 390cv", yearFrom: 2021, yearTo: null },
       ],
       Leon: [
@@ -3355,6 +3358,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "CRF1150L 1131cc 119cv", yearFrom: 2027, yearTo: null },
       ],
       CB500F: [{ label: "471cc 47cv", yearFrom: 2013, yearTo: null }],
+      CB500X: [{ label: "471cc 47cv", yearFrom: 2013, yearTo: 2023 }],
+      NX500: [{ label: "471cc 48cv", yearFrom: 2024, yearTo: null }],
       Transalp: [{ label: "755cc 92cv", yearFrom: 2023, yearTo: null }],
       Hornet: [
         { label: "755cc 92cv", yearFrom: 2023, yearTo: null },
@@ -3509,6 +3514,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "765cc 121cv", yearFrom: 2017, yearTo: 2022 },
         { label: "765cc 130cv", yearFrom: 2023, yearTo: null },
       ],
+      "Daytona 660": [{ label: "660cc 95cv", yearFrom: 2024, yearTo: null }],
       "Speed Triple": [{ label: "1160cc 178cv", yearFrom: 2021, yearTo: null }],
       "Tiger 900": [{ label: "888cc 95cv", yearFrom: 2020, yearTo: null }],
       "Tiger 1200": [
