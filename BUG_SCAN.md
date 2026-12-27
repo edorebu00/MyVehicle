@@ -1,13 +1,12 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-26 (UTC), eseguita alle 01:20
+Data scan: 2026-12-27 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 25/12 `main` e' passato da `3fb3d2b` a `34beafc` (PR #166). `git diff 3fb3d2b origin/main` tocca solo
-`web/lib/vehicleData.ts` (7 righe aggiunte, 1 modificata, solo dati di catalogo: modelli moto Honda "NX500" e Triumph "Daytona 660"
-in `CATALOGUE_EXTENSIONS`; motorizzazioni Cupra Formentor "VZ 2.0 TSI 4Drive 310cv/333cv", Honda CB500X e NX500, Triumph Daytona 660
-in `ENGINE_DATA`); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: ogni
-modello con motorizzazioni e' presente nel catalogo (CB500X c'era gia'), nessuna chiave e' duplicata nello stesso oggetto, le sigle
-sono nuove e gli anni hanno `yearFrom <= yearTo`.
+Dallo scan del 26/12 `main` e' passato da `34beafc` a `c5220df` (PR #167). `git diff 34beafc origin/main` tocca solo
+`web/lib/vehicleData.ts` (4 righe aggiunte, 1 modificata, solo dati di catalogo: modelli moto BMW "F 900 GS" e "R 1300 GS Adventure"
+in `CATALOGUE_EXTENSIONS`; motorizzazioni Alpine A110 "1.8 Turbo R Ultime 345cv", BMW F 900 GS e R 1300 GS Adventure in `ENGINE_DATA`);
+nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: ogni modello con motorizzazioni
+e' presente nel catalogo, nessuna chiave e' duplicata nello stesso oggetto, le sigle sono nuove e gli anni sono coerenti.
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
