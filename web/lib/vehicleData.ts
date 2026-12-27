@@ -223,7 +223,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     Aprilia: ["Dorsoduro", "Falco", "Pegaso", "RS 457", "RS125", "RSV Mille", "Tuono 457", "Tuono V4"],
     Benelli: ["180S", "302R", "502 C", "Imperiale 400", "TRK 702", "Tornado Naked 125"],
     Beta: ["Alp 200", "RR 300", "Urban"],
-    BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "K 100", "K 1600 GT", "M 1000 RR", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "S 1000 R", "S 1000 XR"],
+    BMW: ["C 400 X", "CE 04", "F 750 GS", "F 800 GS", "F 900 GS", "K 100", "K 1600 GT", "M 1000 RR", "R 18", "R 80 G/S", "R 90 S", "R 1300 GS", "R 1300 GS Adventure", "S 1000 R", "S 1000 XR"],
     Ducati: ["748", "851", "916", "996", "999", "DesertX", "Desmo450 SM", "Desmosedici RR", "Monster SP", "Multistrada V4", "Multistrada V4 RS", "SuperSport", "XDiavel"],
     "Harley-Davidson": [
       "Breakout",
@@ -853,6 +853,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.8 Turbo 252cv", yearFrom: 2017, yearTo: null },
         { label: "1.8 Turbo S 300cv", yearFrom: 2019, yearTo: null },
         { label: "1.8 Turbo R 300cv", yearFrom: 2022, yearTo: null },
+        { label: "1.8 Turbo R Ultime 345cv", yearFrom: 2025, yearTo: null },
       ],
       A290: [
         { label: "Elettrica 180cv", yearFrom: 2024, yearTo: null },
@@ -3287,7 +3288,9 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "M 1000 RS": [{ label: "999cc 218cv", yearFrom: 2026, yearTo: null }],
       "R 1250 GS": [{ label: "1254cc 136cv", yearFrom: 2019, yearTo: null }],
       "R 1300 GS": [{ label: "1300cc 145cv", yearFrom: 2024, yearTo: null }],
+      "R 1300 GS Adventure": [{ label: "1300cc 145cv", yearFrom: 2025, yearTo: null }],
       "F 850 GS": [{ label: "853cc 95cv", yearFrom: 2018, yearTo: null }],
+      "F 900 GS": [{ label: "895cc 105cv", yearFrom: 2024, yearTo: null }],
       "F 450 GS": [{ label: "420cc 48cv", yearFrom: 2025, yearTo: null }],
       "F 450 R": [{ label: "420cc 48cv", yearFrom: 2026, yearTo: null }],
       "R nineT": [{ label: "1170cc 109cv", yearFrom: 2014, yearTo: null }],
