@@ -1,18 +1,19 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-27 (UTC), eseguita alle 01:20
+Data scan: 2026-12-28 (UTC), eseguita alle 01:25
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 26/12 `main` e' passato da `34beafc` a `c5220df` (PR #167). `git diff 34beafc origin/main` tocca solo
-`web/lib/vehicleData.ts` (4 righe aggiunte, 1 modificata, solo dati di catalogo: modelli moto BMW "F 900 GS" e "R 1300 GS Adventure"
-in `CATALOGUE_EXTENSIONS`; motorizzazioni Alpine A110 "1.8 Turbo R Ultime 345cv", BMW F 900 GS e R 1300 GS Adventure in `ENGINE_DATA`);
-nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: ogni modello con motorizzazioni
-e' presente nel catalogo, nessuna chiave e' duplicata nello stesso oggetto, le sigle sono nuove e gli anni sono coerenti.
+Dallo scan del 27/12 `main` e' passato da `c5220df` a `f7678c1` (PR #168). `git diff c5220df origin/main` tocca solo
+`web/lib/vehicleData.ts` (9 righe aggiunte, 2 modificate, solo dati di catalogo in `ENGINE_DATA`: Audi A2 "e-tron 52 kWh 170cv" ed
+"e-tron 84 kWh 326cv"; VW T-Roc "R 2.0 TSI Mild Hybrid 333cv" e chiusura al 2026 della "R 2.0 TSI 300cv"; Yamaha "RW700" e
+"RW700 Explore"); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: ogni modello
+con motorizzazioni e' presente nel catalogo (A2 e T-Roc in `VEHICLE_DATA`, RW700 e RW700 Explore in `web/lib/catalogueSweep.ts:277`),
+nessuna chiave e' duplicata nello stesso oggetto e le sigle sono nuove per il modello. Unico rilievo: le cinque voci nuove iniziano nel 2027 (M57).
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Nessun problema nuovo trovato oggi. I rilievi M1-M56 restano aperti come descritti.
+Un problema nuovo, minore (M57). I rilievi M1-M56 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -484,6 +485,16 @@ In pratica: come in M55, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ci
 degli anni offre solo il 2026. E' l'unica motorizzazione del modello, quindi la moto si puo' salvare solo con un anno in cui non
 esisteva. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime).
 Proposta: stessa decisione di U39/U48/M55 (togliere per ora la voce 2027 o lasciarla, visto che il 2027 e' a pochi giorni).
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+
+### M57 — Catalogo: le cinque motorizzazioni nuove della PR #168 iniziano nel 2027, oltre l'anno corrente
+File: `web/lib/vehicleData.ts:874-875` (Audi A2 "e-tron 52 kWh 170cv" e "e-tron 84 kWh 326cv"), `:2985` (VW T-Roc
+"R 2.0 TSI Mild Hybrid 333cv") e `:3585-3586` (Yamaha "RW700" e "RW700 Explore", "689cc 69cv"), tutte con `yearFrom: 2027` e
+`yearTo: null`; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M55/M56, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi
+scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per RW700 e RW700 Explore e' l'unica motorizzazione
+del modello. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' fra tre giorni.
+Proposta: stessa decisione di U39/U48/M55/M56; dato che il 2027 e' a pochi giorni, lasciare le voci e' ragionevole.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
