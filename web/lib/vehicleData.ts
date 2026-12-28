@@ -869,7 +869,11 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.8 90cv", yearFrom: 1986, yearTo: 1996 },
         { label: "2.0 20v 137cv", yearFrom: 1986, yearTo: 1996 },
       ],
-      A2: [{ label: "1.4 TDI 75cv", yearFrom: 2000, yearTo: 2005 }],
+      A2: [
+        { label: "1.4 TDI 75cv", yearFrom: 2000, yearTo: 2005 },
+        { label: "e-tron 52 kWh 170cv", yearFrom: 2027, yearTo: null },
+        { label: "e-tron 84 kWh 326cv", yearFrom: 2027, yearTo: null },
+      ],
       R8: [
         { label: "4.2 V8 420cv", yearFrom: 2007, yearTo: null },
         { label: "5.2 V10 620cv", yearFrom: 2015, yearTo: null },
@@ -2975,9 +2979,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "T-Roc": [
         { label: "1.5 TSI 150cv", yearFrom: 2017, yearTo: null },
         { label: "2.0 TDI 150cv", yearFrom: 2017, yearTo: null },
-        { label: "R 2.0 TSI 300cv", yearFrom: 2019, yearTo: null },
+        { label: "R 2.0 TSI 300cv", yearFrom: 2019, yearTo: 2026 },
         { label: "1.5 TSI Hybrid 170cv", yearFrom: 2026, yearTo: null },
         { label: "1.5 TSI Hybrid 136cv", yearFrom: 2026, yearTo: null },
+        { label: "R 2.0 TSI Mild Hybrid 333cv", yearFrom: 2027, yearTo: null },
       ],
       "T-Cross": [
         { label: "1.0 TSI 95cv", yearFrom: 2019, yearTo: null },
@@ -3577,6 +3582,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "300cc 28cv", yearFrom: 2017, yearTo: null },
       ],
       Tricity: [{ label: "125cc 12cv", yearFrom: 2014, yearTo: null }],
+      RW700: [{ label: "689cc 69cv", yearFrom: 2027, yearTo: null }],
+      "RW700 Explore": [{ label: "689cc 69cv", yearFrom: 2027, yearTo: null }],
     },
   },
 };
