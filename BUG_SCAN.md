@@ -1,19 +1,20 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-28 (UTC), eseguita alle 01:25
+Data scan: 2026-12-29 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 27/12 `main` e' passato da `c5220df` a `f7678c1` (PR #168). `git diff c5220df origin/main` tocca solo
-`web/lib/vehicleData.ts` (9 righe aggiunte, 2 modificate, solo dati di catalogo in `ENGINE_DATA`: Audi A2 "e-tron 52 kWh 170cv" ed
-"e-tron 84 kWh 326cv"; VW T-Roc "R 2.0 TSI Mild Hybrid 333cv" e chiusura al 2026 della "R 2.0 TSI 300cv"; Yamaha "RW700" e
-"RW700 Explore"); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: ogni modello
-con motorizzazioni e' presente nel catalogo (A2 e T-Roc in `VEHICLE_DATA`, RW700 e RW700 Explore in `web/lib/catalogueSweep.ts:277`),
-nessuna chiave e' duplicata nello stesso oggetto e le sigle sono nuove per il modello. Unico rilievo: le cinque voci nuove iniziano nel 2027 (M57).
+Dallo scan del 28/12 `main` e' passato da `f7678c1` a `8bced59` (PR #169). `git diff f7678c1 origin/main` tocca solo
+`web/lib/vehicleData.ts` (9 righe aggiunte, 2 modificate, solo dati di catalogo: BYD "Dolphin G DM-i" in `CATALOGUE_EXTENSIONS` con due
+motorizzazioni 1.5 DM-i 175cv/212cv dal 2026; Kawasaki "Ninja 500" e "Z500" 451cc 45cv dal 2024; Triumph "Street Triple RS" 765cc 130cv
+chiuso al 2026 e nuova "798cc 135cv" dal 2027); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero
+di persona: ogni modello con motorizzazioni e' presente nel catalogo (Dolphin G DM-i in `web/lib/vehicleData.ts:146`, Ninja 500 e Z500 in
+`web/lib/catalogueSweep.ts:260`, Street Triple RS in `:275`), nessuna chiave e' duplicata nei blocchi BYD e Kawasaki di `ENGINE_DATA`.
+Unico rilievo: la voce Street Triple RS 798cc inizia nel 2027 (M58, stesso caso di M57).
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema nuovo, minore (M57). I rilievi M1-M56 restano aperti come descritti.
+Un problema nuovo, minore (M58). I rilievi M1-M57 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -495,6 +496,13 @@ In pratica: come in M55/M56, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e i
 scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per RW700 e RW700 Explore e' l'unica motorizzazione
 del modello. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' fra tre giorni.
 Proposta: stessa decisione di U39/U48/M55/M56; dato che il 2027 e' a pochi giorni, lasciare le voci e' ragionevole.
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+
+### M58 — Catalogo: la motorizzazione Triumph Street Triple RS "798cc 135cv" della PR #169 inizia nel 2027
+File: `web/lib/vehicleData.ts:3530` (`yearFrom: 2027`, `yearTo: null`); codice che la usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M57, scegliendo questa motorizzazione il menu degli anni offre solo il 2026, anno in cui la moto montava il 765cc
+(che resta selezionabile per il 2023-2026). Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime).
+Proposta: stessa decisione di M55-M57; lasciare la voce e' ragionevole.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
