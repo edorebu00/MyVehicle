@@ -143,7 +143,7 @@ const CATALOGUE_EXTENSIONS: Partial<Record<VehicleType, Record<string, string[]>
     BAIC: ["Beijing X35", "Beijing X55", "BJ40", "BJ60"],
     Bentley: ["Arnage", "Azure", "Blower", "Brooklands", "Eight", "R-Type", "Turbo R"],
     BMW: ["1500", "2002", "3.0 CSL", "507", "Isetta", "Serie 2 Active Tourer", "Serie 2 Gran Coupé", "Serie 4 Gran Coupé", "Serie 5 Touring", "Serie 6 Gran Turismo", "Serie 8 Gran Coupé", "i5", "i7", "iX2", "M1", "X7", "XM", "Z8"],
-    BYD: ["Atto 2", "Dolphin Surf", "Han", "Seal U DM-i", "Sealion 7", "Tang"],
+    BYD: ["Atto 2", "Dolphin G DM-i", "Dolphin Surf", "Han", "Seal U DM-i", "Sealion 7", "Tang"],
     Cadillac: ["ATS", "CT4", "CT5", "CTS", "DeVille", "Eldorado", "ELR", "Lyriq", "Seville", "SRX", "XT4", "XT5", "XT6"],
     Chevrolet: ["Blazer", "Bolt", "Chevelle", "Epica", "Impala", "Malibu", "Nova", "Tacuma", "Trailblazer", "Volt"],
     Autobianchi: ["Bianchina", "Primula", "Stellina"],
@@ -592,6 +592,10 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       Dolphin: [
         { label: "Elettrica 95cv", yearFrom: 2023, yearTo: null },
         { label: "Elettrica 204cv", yearFrom: 2023, yearTo: null },
+      ],
+      "Dolphin G DM-i": [
+        { label: "1.5 DM-i Plug-in Hybrid 175cv", yearFrom: 2026, yearTo: null },
+        { label: "1.5 DM-i Plug-in Hybrid 212cv", yearFrom: 2026, yearTo: null },
       ],
       "Seal U": [{ label: "Elettrica 218cv", yearFrom: 2024, yearTo: null }],
       "Seal U DM-i": [
@@ -3396,6 +3400,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
     },
     Kawasaki: {
       "Ninja 400": [{ label: "399cc 45cv", yearFrom: 2018, yearTo: null }],
+      "Ninja 500": [{ label: "451cc 45cv", yearFrom: 2024, yearTo: null }],
+      "Z500": [{ label: "451cc 45cv", yearFrom: 2024, yearTo: null }],
       "Ninja 650": [{ label: "649cc 68cv", yearFrom: 2017, yearTo: null }],
       "Ninja ZX-6R": [{ label: "636cc 124cv", yearFrom: 2026, yearTo: null }],
       "Ninja ZX-10R": [{ label: "998cc 203cv", yearFrom: 2016, yearTo: null }],
@@ -3520,7 +3526,8 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "Street Triple": [{ label: "765cc 128cv", yearFrom: 2017, yearTo: null }],
       "Street Triple RS": [
         { label: "765cc 121cv", yearFrom: 2017, yearTo: 2022 },
-        { label: "765cc 130cv", yearFrom: 2023, yearTo: null },
+        { label: "765cc 130cv", yearFrom: 2023, yearTo: 2026 },
+        { label: "798cc 135cv", yearFrom: 2027, yearTo: null },
       ],
       "Daytona 660": [{ label: "660cc 95cv", yearFrom: 2024, yearTo: null }],
       "Speed Triple": [{ label: "1160cc 178cv", yearFrom: 2021, yearTo: null }],
