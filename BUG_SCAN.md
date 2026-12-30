@@ -1,20 +1,19 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-29 (UTC), eseguita alle 01:20
+Data scan: 2026-12-30 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 28/12 `main` e' passato da `f7678c1` a `8bced59` (PR #169). `git diff f7678c1 origin/main` tocca solo
-`web/lib/vehicleData.ts` (9 righe aggiunte, 2 modificate, solo dati di catalogo: BYD "Dolphin G DM-i" in `CATALOGUE_EXTENSIONS` con due
-motorizzazioni 1.5 DM-i 175cv/212cv dal 2026; Kawasaki "Ninja 500" e "Z500" 451cc 45cv dal 2024; Triumph "Street Triple RS" 765cc 130cv
-chiuso al 2026 e nuova "798cc 135cv" dal 2027); nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero
-di persona: ogni modello con motorizzazioni e' presente nel catalogo (Dolphin G DM-i in `web/lib/vehicleData.ts:146`, Ninja 500 e Z500 in
-`web/lib/catalogueSweep.ts:260`, Street Triple RS in `:275`), nessuna chiave e' duplicata nei blocchi BYD e Kawasaki di `ENGINE_DATA`.
-Unico rilievo: la voce Street Triple RS 798cc inizia nel 2027 (M58, stesso caso di M57).
+Dallo scan del 29/12 `main` e' passato da `8bced59` a `1a5e4d6` (PR #170). `git diff 8bced59 origin/main` tocca solo
+`web/lib/vehicleData.ts` (6 righe aggiunte, 1 modificata, solo dati di catalogo: Chevrolet Corvette "Grand Sport 6.7 V8 535cv" dal 2027;
+Lamborghini Urus "SE Performante ... 812cv" dal 2026; Royal Enfield "Continental GT 750" "743cc 55cv" dal 2027); nessun altro file sotto
+`web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: i tre modelli sono presenti nel catalogo (Corvette in
+`web/lib/vehicleData.ts:26`, Urus in `:53`, Continental GT 750 in `web/lib/catalogueSweep.ts:271`) e nessuna chiave e' duplicata nei blocchi toccati.
+Unico rilievo: due delle tre voci nuove iniziano nel 2027 (M59, stesso caso di M57/M58).
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema nuovo, minore (M58). I rilievi M1-M57 restano aperti come descritti.
+Un problema nuovo, minore (M59). I rilievi M1-M58 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -503,6 +502,14 @@ File: `web/lib/vehicleData.ts:3530` (`yearFrom: 2027`, `yearTo: null`); codice c
 In pratica: come in M57, scegliendo questa motorizzazione il menu degli anni offre solo il 2026, anno in cui la moto montava il 765cc
 (che resta selezionabile per il 2023-2026). Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime).
 Proposta: stessa decisione di M55-M57; lasciare la voce e' ragionevole.
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+
+### M59 — Catalogo: due motorizzazioni nuove della PR #170 iniziano nel 2027, oltre l'anno corrente
+File: `web/lib/vehicleData.ts:631` (Chevrolet Corvette "Grand Sport 6.7 V8 535cv") e `:3493` (Royal Enfield "Continental GT 750"
+"743cc 55cv"), entrambe con `yearFrom: 2027` e `yearTo: null`; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: come in M57/M58, scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per la Continental GT 750 e'
+l'unica motorizzazione del modello. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' fra due giorni.
+Proposta: stessa decisione di M55-M58; lasciare le voci e' ragionevole.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
