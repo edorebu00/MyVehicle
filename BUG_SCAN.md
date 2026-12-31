@@ -1,19 +1,20 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-30 (UTC), eseguita alle 01:20
+Data scan: 2026-12-31 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 29/12 `main` e' passato da `8bced59` a `1a5e4d6` (PR #170). `git diff 8bced59 origin/main` tocca solo
-`web/lib/vehicleData.ts` (6 righe aggiunte, 1 modificata, solo dati di catalogo: Chevrolet Corvette "Grand Sport 6.7 V8 535cv" dal 2027;
-Lamborghini Urus "SE Performante ... 812cv" dal 2026; Royal Enfield "Continental GT 750" "743cc 55cv" dal 2027); nessun altro file sotto
-`web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: i tre modelli sono presenti nel catalogo (Corvette in
-`web/lib/vehicleData.ts:26`, Urus in `:53`, Continental GT 750 in `web/lib/catalogueSweep.ts:271`) e nessuna chiave e' duplicata nei blocchi toccati.
-Unico rilievo: due delle tre voci nuove iniziano nel 2027 (M59, stesso caso di M57/M58).
+Dallo scan del 30/12 `main` e' passato da `1a5e4d6` a `2849837` (PR #171). `git diff 1a5e4d6 origin/main` tocca solo
+`web/lib/vehicleData.ts` (7 righe aggiunte, 3 modificate, solo dati di catalogo: KTM "990 Duke R" "947cc 128cv" dal 2025;
+Triumph "Bonneville T40" "398cc 32cv" dal 2027; Ferrari "296 Speciale" e "296 Speciale A" "3.0 V6 Turbo Ibrida 880cv" dal 2025);
+nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: i quattro modelli sono stati aggiunti
+anche alle liste dei modelli (KTM in `web/lib/vehicleData.ts:112`, Triumph in `:124`, Ferrari in `:162`), non compaiono altrove nel catalogo
+(`catalogueSweep.ts` compreso) e nessuna chiave e' duplicata nei blocchi toccati; in ogni caso `getModels` deduplica con un `Set` (`:301`).
+Unico rilievo: la voce Triumph "Bonneville T40" inizia nel 2027 (M60, stesso caso di M57-M59).
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema nuovo, minore (M59). I rilievi M1-M58 restano aperti come descritti.
+Un problema nuovo, minore (M60). I rilievi M1-M59 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -510,6 +511,13 @@ File: `web/lib/vehicleData.ts:631` (Chevrolet Corvette "Grand Sport 6.7 V8 535cv
 In pratica: come in M57/M58, scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per la Continental GT 750 e'
 l'unica motorizzazione del modello. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' fra due giorni.
 Proposta: stessa decisione di M55-M58; lasciare le voci e' ragionevole.
+Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+
+### M60 — Catalogo: la motorizzazione Triumph "Bonneville T40" della PR #171 inizia nel 2027, oltre l'anno corrente
+File: `web/lib/vehicleData.ts:3548` ("398cc 32cv", `yearFrom: 2027`, `yearTo: null`); codice che la usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
+In pratica: e' l'unica motorizzazione del modello, quindi scegliendo "Bonneville T40" il menu degli anni offre solo il 2026, anno precedente
+all'inizio della motorizzazione. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' da domani.
+Proposta: stessa decisione di M55-M59; lasciare la voce e' ragionevole.
 Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
 
 ## Rilievi esaminati e non trasformati in task
