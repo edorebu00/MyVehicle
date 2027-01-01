@@ -87,7 +87,7 @@ export const VEHICLE_DATA: Record<VehicleType, Record<string, string[]>> = {
     Tata: ["Safari", "Xenon"],
     Tesla: ["Model 3", "Model S", "Model X", "Model Y"],
     Toyota: ["Aygo", "iQ", "Yaris", "Yaris Cross", "Corolla", "Corolla Cross", "Celica", "Supra", "GT86", "GR86", "MR2", "C-HR", "RAV4", "Avensis", "Verso", "Highlander", "Camry", "Auris", "Prius", "Hilux", "Land Cruiser"],
-    Volkswagen: ["Polo", "Golf", "Scirocco", "Corrado", "Beetle", "Lupo", "Fox", "Jetta", "Passat", "Phaeton", "Arteon", "Sharan", "Touran", "Eos", "Tiguan", "T-Roc", "T-Cross", "Taigo", "Touareg", "Amarok", "Caddy", "Multivan", "Up!", "ID.3", "ID.4", "ID. Tiguan"],
+    Volkswagen: ["Polo", "Golf", "Scirocco", "Corrado", "Beetle", "Lupo", "Fox", "Jetta", "Passat", "Phaeton", "Arteon", "Sharan", "Touran", "Eos", "Tiguan", "T-Roc", "T-Cross", "Taigo", "Touareg", "Amarok", "Caddy", "Multivan", "Up!", "ID.Polo", "ID.3", "ID.4", "ID. Tiguan"],
     Volvo: ["240", "S40", "S60", "S80", "S90", "C30", "C70", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90", "EX30", "EC40"],
     XEV: ["Yoyo"],
     Xpeng: ["P7+"],
@@ -3019,11 +3019,13 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "Elettrica 18,7 kWh 82cv", yearFrom: 2013, yearTo: 2019 },
         { label: "Elettrica 32,3 kWh 83cv", yearFrom: 2019, yearTo: 2023 },
       ],
+      "ID.Polo": [{ label: "GTI 226cv", yearFrom: 2027, yearTo: null }],
       "ID.3": [
         { label: "Elettrica Pro 150cv", yearFrom: 2020, yearTo: null },
         { label: "Elettrica Pro S 204cv", yearFrom: 2020, yearTo: null },
         { label: "GTX 286cv", yearFrom: 2024, yearTo: null },
         { label: "GTX Performance 326cv", yearFrom: 2024, yearTo: null },
+        { label: "GTI 326cv", yearFrom: 2027, yearTo: null },
       ],
       "ID.4": [
         { label: "Elettrica Pro 170cv", yearFrom: 2021, yearTo: null },
