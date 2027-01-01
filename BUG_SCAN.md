@@ -1,20 +1,23 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2026-12-31 (UTC), eseguita alle 01:20
+Data scan: 2027-01-01 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 30/12 `main` e' passato da `1a5e4d6` a `2849837` (PR #171). `git diff 1a5e4d6 origin/main` tocca solo
-`web/lib/vehicleData.ts` (7 righe aggiunte, 3 modificate, solo dati di catalogo: KTM "990 Duke R" "947cc 128cv" dal 2025;
-Triumph "Bonneville T40" "398cc 32cv" dal 2027; Ferrari "296 Speciale" e "296 Speciale A" "3.0 V6 Turbo Ibrida 880cv" dal 2025);
-nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: i quattro modelli sono stati aggiunti
-anche alle liste dei modelli (KTM in `web/lib/vehicleData.ts:112`, Triumph in `:124`, Ferrari in `:162`), non compaiono altrove nel catalogo
-(`catalogueSweep.ts` compreso) e nessuna chiave e' duplicata nei blocchi toccati; in ogni caso `getModels` deduplica con un `Set` (`:301`).
-Unico rilievo: la voce Triumph "Bonneville T40" inizia nel 2027 (M60, stesso caso di M57-M59).
+Dallo scan del 31/12 `main` e' passato da `2849837` a `30a8fb7` (PR #172). `git diff 2849837 origin/main` tocca solo
+`web/lib/vehicleData.ts` (3 righe aggiunte, 1 modificata, solo dati di catalogo: nuovo modello Volkswagen "ID.Polo" con la motorizzazione
+"GTI 226cv" dal 2027, e "GTI 326cv" dal 2027 sotto "ID.3"); nessun altro file sotto `web/` o `supabase/` e' cambiato.
+Il diff e' stato letto per intero di persona. Rilievo: il modello "ID. Polo" (con lo spazio) esisteva gia' in `CATALOGUE_EXTENSIONS`
+(`web/lib/vehicleData.ts:217`) con le sue motorizzazioni (`:3059-3064`), compresa la GTI 226cv dal 2026: vedi M61.
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Un problema nuovo, minore (M60). I rilievi M1-M59 restano aperti come descritti.
+Cambio d'anno: da oggi `CURRENT_YEAR` (`web/app/(dashboard)/veicoli/nuovo/page.tsx:11`, calcolato a runtime) vale 2027 e nel catalogo
+non ci sono motorizzazioni con inizio dopo il 2027 (verificato con una ricerca su `yearFrom` in `web/lib/vehicleData.ts`). I rilievi
+M55-M60 sono quindi risolti da soli e tolti da questo rapporto; per M36, M37, M42, M44, M49 e M51 e per U17, U39-U41, U43, U48 e U50
+resta solo l'eventuale verifica dei dati, non piu' il problema dell'anno oltre quello corrente.
+
+Un problema nuovo, minore (M61). Gli altri rilievi M1-M54 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
@@ -469,56 +472,13 @@ In pratica, come in M48: chi registra una 296 Challenge Stradale deve scegliere 
 versione vada sotto "296 GTB" o sia un modello proprio, e la potenza 670cv, sono dati di catalogo da confermare (U51).
 Proposta: confermare i dati; se e' un modello a se', spostare la voce sotto una chiave dedicata aggiunta anche all'elenco Ferrari.
 
-### M55 — Catalogo: quattro motorizzazioni della PR #161 iniziano nel 2027, oltre l'anno corrente
-File: `web/lib/vehicleData.ts:3254` (Benelli "Tornado Naked 125", "125cc 15cv"), `:3307` (Ducati "Streetfighter V4", "SP 1103cc 214cv"),
-`:3393` (KTM "Duke 790", "799cc 95cv") e `:3444` (Royal Enfield "Himalayan 750", "743cc 55cv"), tutte con `yearFrom: 2027` e
-`yearTo: null`; modelli alle righe 224 e 281; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
-In pratica: come in M36/M51, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi
-scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per Tornado Naked 125 e Himalayan 750 e' l'unica
-motorizzazione del modello, quindi i due modelli si possono salvare solo con un anno in cui non esistevano.
-Proposta: stessa decisione di U39/U48 (togliere per ora le voci 2027 o reinserirle quando il 2027 sara' selezionabile).
-Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
-
-### M56 — Catalogo: la motorizzazione Ducati "Desmo450 SM" della PR #162 inizia nel 2027, oltre l'anno corrente
-File: `web/lib/vehicleData.ts:3306` (`"Desmo450 SM": [{ label: "450cc 63,5cv", yearFrom: 2027, yearTo: null }]`); modello aggiunto
-alla riga 227; codice che la usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
-In pratica: come in M55, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi il menu
-degli anni offre solo il 2026. E' l'unica motorizzazione del modello, quindi la moto si puo' salvare solo con un anno in cui non
-esisteva. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime).
-Proposta: stessa decisione di U39/U48/M55 (togliere per ora la voce 2027 o lasciarla, visto che il 2027 e' a pochi giorni).
-Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
-
-### M57 — Catalogo: le cinque motorizzazioni nuove della PR #168 iniziano nel 2027, oltre l'anno corrente
-File: `web/lib/vehicleData.ts:874-875` (Audi A2 "e-tron 52 kWh 170cv" e "e-tron 84 kWh 326cv"), `:2985` (VW T-Roc
-"R 2.0 TSI Mild Hybrid 333cv") e `:3585-3586` (Yamaha "RW700" e "RW700 Explore", "689cc 69cv"), tutte con `yearFrom: 2027` e
-`yearTo: null`; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
-In pratica: come in M55/M56, l'ultimo anno proposto e' `CURRENT_YEAR` (2026) e il ciclo parte da `Math.min(from, to)`, quindi
-scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per RW700 e RW700 Explore e' l'unica motorizzazione
-del modello. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' fra tre giorni.
-Proposta: stessa decisione di U39/U48/M55/M56; dato che il 2027 e' a pochi giorni, lasciare le voci e' ragionevole.
-Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
-
-### M58 — Catalogo: la motorizzazione Triumph Street Triple RS "798cc 135cv" della PR #169 inizia nel 2027
-File: `web/lib/vehicleData.ts:3530` (`yearFrom: 2027`, `yearTo: null`); codice che la usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
-In pratica: come in M57, scegliendo questa motorizzazione il menu degli anni offre solo il 2026, anno in cui la moto montava il 765cc
-(che resta selezionabile per il 2023-2026). Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime).
-Proposta: stessa decisione di M55-M57; lasciare la voce e' ragionevole.
-Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
-
-### M59 — Catalogo: due motorizzazioni nuove della PR #170 iniziano nel 2027, oltre l'anno corrente
-File: `web/lib/vehicleData.ts:631` (Chevrolet Corvette "Grand Sport 6.7 V8 535cv") e `:3493` (Royal Enfield "Continental GT 750"
-"743cc 55cv"), entrambe con `yearFrom: 2027` e `yearTo: null`; codice che le usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
-In pratica: come in M57/M58, scegliendo una di queste motorizzazioni il menu degli anni offre solo il 2026. Per la Continental GT 750 e'
-l'unica motorizzazione del modello. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' fra due giorni.
-Proposta: stessa decisione di M55-M58; lasciare le voci e' ragionevole.
-Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
-
-### M60 — Catalogo: la motorizzazione Triumph "Bonneville T40" della PR #171 inizia nel 2027, oltre l'anno corrente
-File: `web/lib/vehicleData.ts:3548` ("398cc 32cv", `yearFrom: 2027`, `yearTo: null`); codice che la usa: `web/app/(dashboard)/veicoli/nuovo/page.tsx:63-71`.
-In pratica: e' l'unica motorizzazione del modello, quindi scegliendo "Bonneville T40" il menu degli anni offre solo il 2026, anno precedente
-all'inizio della motorizzazione. Si risolve da solo dal 1 gennaio 2027 (`CURRENT_YEAR` e' calcolato a runtime), cioe' da domani.
-Proposta: stessa decisione di M55-M59; lasciare la voce e' ragionevole.
-Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di catalogo di U39-U41.
+### M61 — Catalogo: la Volkswagen ID. Polo e' selezionabile con due nomi di modello dopo la PR #172
+File: `web/lib/vehicleData.ts:90` ("ID.Polo" nella lista dei modelli) e `:3022` (sua motorizzazione "GTI 226cv" dal 2027); modello gia'
+esistente: `:217` ("ID. Polo" in `CATALOGUE_EXTENSIONS`) e `:3059-3064` (quattro motorizzazioni dal 2026, fra cui "GTI Elettrica 52 kWh 226cv").
+In pratica: nel menu dei modelli Volkswagen compaiono sia "ID.Polo" sia "ID. Polo"; la stessa GTI da 226cv si trova sotto entrambi,
+con anno di inizio diverso (2027 contro 2026) ed etichetta diversa. Stesso tipo di doppione di M50 e M14/M17.
+Proposta: togliere "ID.Polo" dalla lista e da `ENGINE_DATA`, lasciando "ID. Polo"; l'anno di inizio della GTI (2026 o 2027) e' da confermare.
+Non assegnato: l'arretrato blocca i nuovi task.
 
 ## Rilievi esaminati e non trasformati in task
 - `web/lib/engineExtensions.ts:3-6` dice di aggiungere le nuove motorizzazioni li' "invece di gonfiare ENGINE_DATA", ma le PR di
@@ -613,6 +573,7 @@ Non assegnato: l'arretrato blocca i nuovi task; inoltre e' la stessa scelta di c
 - U49 — Kawasaki ZX-6R: scegliere un solo nome di modello e confermare le potenze 2013-2025 e dal 2026 (M50).
 - U50 — Honda CBR500R Four, Kawasaki KLE650, Suzuki SV-7GX: decidere se tenere ora le voci con anno di inizio 2027 (M51).
 - U51 — Ferrari 296 Challenge Stradale: confermare se e' un modello a se' o una versione della "296 GTB" e la potenza 670cv (M54).
+- U52 — Volkswagen ID. Polo: confermare l'anno di inizio della GTI 226cv (2026 o 2027) e tenerla solo sotto "ID. Polo" (M61); il resto e' assegnabile quando l'arretrato lo permette.
 
 ## Gia' in PR
 - #98: copia doppia di Hyundai Inster.
