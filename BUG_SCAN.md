@@ -1,23 +1,19 @@
 # Scansione notturna dei bug — MyVehicle
 
-Data scan: 2027-01-01 (UTC), eseguita alle 01:20
+Data scan: 2027-01-02 (UTC), eseguita alle 01:20
 Ambito: `web/` (esclusi `node_modules/`, `.next/`, `package-lock.json` e i file generati con l'intestazione "GENERATO DA").
-Dallo scan del 31/12 `main` e' passato da `2849837` a `30a8fb7` (PR #172). `git diff 2849837 origin/main` tocca solo
-`web/lib/vehicleData.ts` (3 righe aggiunte, 1 modificata, solo dati di catalogo: nuovo modello Volkswagen "ID.Polo" con la motorizzazione
-"GTI 226cv" dal 2027, e "GTI 326cv" dal 2027 sotto "ID.3"); nessun altro file sotto `web/` o `supabase/` e' cambiato.
-Il diff e' stato letto per intero di persona. Rilievo: il modello "ID. Polo" (con lo spazio) esisteva gia' in `CATALOGUE_EXTENSIONS`
-(`web/lib/vehicleData.ts:217`) con le sue motorizzazioni (`:3059-3064`), compresa la GTI 226cv dal 2026: vedi M61.
+Dallo scan del 01/01 `main` e' passato da `30a8fb7` a `be2ff79` (PR #173). `git diff 30a8fb7 origin/main` tocca solo
+`web/lib/vehicleData.ts` (4 righe aggiunte, solo dati di catalogo: Fiat Panda "100HP 1.4 16v 100cv" 2006-2010, Peugeot 206
+"RC 2.0 16v 180cv" 2003-2006, Renault Clio "Williams 2.0 16v 147cv" 1993-1996, Seat Ibiza "Cupra 1.8 20VT 180cv" 2002-2008);
+nessun altro file sotto `web/` o `supabase/` e' cambiato. Il diff e' stato letto per intero di persona: le etichette non duplicano
+voci gia' presenti (ricerca nel file), gli anni sono coerenti (`yearFrom` <= `yearTo`, nessuno oltre l'anno corrente) e i modelli
+esistono gia' nell'elenco marche/modelli. Nessun problema nuovo.
 Il resto del codice resta quello verificato negli scan precedenti, per questo oggi non e' stata ripetuta la revisione completa con i sotto-agenti.
 PR aperte al momento dello scan: #98 (`claude/worker-6-2026-10-10`), #96 (`claude/worker-4-2026-10-10`), #91 (`claude/worker-7-2026-10-07`), #68 (solo `supabase/`).
 Le PR aperte dei lavoratori sono 3: per la regola sull'arretrato oggi non vengono creati task.
 I numeri di riga dei rilievi precedenti si riferiscono al file del giorno in cui sono stati scritti.
 
-Cambio d'anno: da oggi `CURRENT_YEAR` (`web/app/(dashboard)/veicoli/nuovo/page.tsx:11`, calcolato a runtime) vale 2027 e nel catalogo
-non ci sono motorizzazioni con inizio dopo il 2027 (verificato con una ricerca su `yearFrom` in `web/lib/vehicleData.ts`). I rilievi
-M55-M60 sono quindi risolti da soli e tolti da questo rapporto; per M36, M37, M42, M44, M49 e M51 e per U17, U39-U41, U43, U48 e U50
-resta solo l'eventuale verifica dei dati, non piu' il problema dell'anno oltre quello corrente.
-
-Un problema nuovo, minore (M61). Gli altri rilievi M1-M54 restano aperti come descritti.
+Nessun problema nuovo. I rilievi M1-M54 e M61 restano aperti come descritti.
 
 Ogni problema qui sotto e' stato verificato leggendo di persona il codice indicato.
 
