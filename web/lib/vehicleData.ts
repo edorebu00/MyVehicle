@@ -1425,6 +1425,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.2 8v 69cv", yearFrom: 2012, yearTo: 2020 },
         { label: "0.9 TwinAir 85cv", yearFrom: 2012, yearTo: 2019 },
         { label: "1.2 8v 69cv GPL", yearFrom: 2012, yearTo: null },
+        { label: "100HP 1.4 16v 100cv", yearFrom: 2006, yearTo: 2010 },
       ],
       "500": [
         { label: "1.0 Hybrid 70cv", yearFrom: 2020, yearTo: null },
@@ -2381,6 +2382,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
       "206": [
         { label: "1.4 75cv", yearFrom: 1998, yearTo: 2012 },
         { label: "2.0 HDi 90cv", yearFrom: 1998, yearTo: 2012 },
+        { label: "RC 2.0 16v 180cv", yearFrom: 2003, yearTo: 2006 },
       ],
       "207": [
         { label: "1.4 75cv", yearFrom: 2006, yearTo: 2014 },
@@ -2536,6 +2538,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.2 TCe 115cv", yearFrom: 2025, yearTo: null },
         { label: "1.6 E-Tech Hybrid 160cv", yearFrom: 2025, yearTo: null },
         { label: "1.2 TCe ECO-G 120cv GPL", yearFrom: 2026, yearTo: null },
+        { label: "Williams 2.0 16v 147cv", yearFrom: 1993, yearTo: 1996 },
       ],
       Symbioz: [
         { label: "Mild Hybrid 1.2 140cv", yearFrom: 2024, yearTo: null },
@@ -2637,6 +2640,7 @@ const ENGINE_DATA: Record<VehicleType, Record<string, Record<string, EngineVaria
         { label: "1.0 TSI 115cv", yearFrom: 2026, yearTo: null },
         { label: "1.5 TSI 150cv FR", yearFrom: 2017, yearTo: null },
         { label: "Cupra 1.8 TSI 192cv", yearFrom: 2015, yearTo: 2017 },
+        { label: "Cupra 1.8 20VT 180cv", yearFrom: 2002, yearTo: 2008 },
       ],
       Leon: [
         { label: "1.5 TSI 150cv", yearFrom: 2020, yearTo: null },
